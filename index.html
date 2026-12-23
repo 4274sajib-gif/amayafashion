@@ -10,9 +10,7 @@
 :root{
   --ink:#25231f; --muted:#77736c; --cream:#f7f4ef; --paper:#fffdfa;
   --line:#e9e3da; --gold:#a77b45; --dark:#24221f;
-  --soft-red:#c97b6b;      /* সফট লাল */
-  --soft-red-dark:#b56757; /* হোভারের জন্য গাঢ় */
-  --soft-red-bg:#f7e5e1;   /* হালকা ব্যাকগ্রাউন্ড */
+  --soft-red:#c97b6b; --soft-red-dark:#b56757;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -30,16 +28,62 @@ button{cursor:pointer}
 .iconbtn{border:1px solid var(--line);background:white;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:14px;position:relative;}
 .count{position:absolute;right:-4px;top:-5px;background:var(--gold);color:white;border-radius:50%;font-size:9px;min-width:16px;height:16px;display:grid;place-items:center;}
 
-.search{
+/* —— নতুন সার্চ: আইকন → ক্লিকে বড় হয় —— */
+.search-wrap{
+  display:flex;
+  align-items:center;
+  position:relative;
+}
+.search-icon-btn{
+  width:34px;
+  height:34px;
+  border-radius:50%;
   border:1px solid var(--line);
-  padding:7px 10px;
-  width:130px;
+  background:white;
+  color:var(--ink);
+  font-size:13px;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  transition:all .25s;
+  z-index:2;
+}
+.search-icon-btn:hover{background:var(--dark);color:#fff;border-color:var(--dark)}
+.search-input-wrap{
+  position:absolute;
+  right:0;
+  top:50%;
+  transform:translateY(-50%);
+  width:0;
+  overflow:hidden;
+  transition:width .35s cubic-bezier(.4,0,.2,1);
+  z-index:1;
+  display:flex;
+  align-items:center;
+}
+.search-input-wrap.open{width:200px}
+.search-input-wrap input{
+  width:100%;
+  padding:7px 36px 7px 12px;
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:white;
   font-size:10px;
   outline:none;
-  background:white;
-  border-radius:20px;
 }
-.search:focus{width:170px;transition:width .2s;}
+.search-input-wrap input:focus{border-color:var(--gold)}
+.search-input-wrap .search-clear{
+  position:absolute;
+  right:38px;
+  border:0;
+  background:none;
+  color:var(--muted);
+  font-size:14px;
+  cursor:pointer;
+  padding:0;
+  display:none;
+}
+.search-input-wrap.open .search-clear{display:block}
 
 .signin-btn{
   border:1px solid var(--line);background:white;color:var(--ink);
@@ -107,16 +151,8 @@ button{cursor:pointer}
 .icon-circle.fav{background:var(--gold);color:#fff}
 .icon-circle.cart{background:#ffffffd9;color:#25231f;font-size:14px;}
 .icon-circle.cart:hover{background:var(--gold);color:#fff;}
-
-/* কার্টে থাকা প্রোডাক্টের কার্ট বাটন — সফট লাল */
-.icon-circle.cart.in-cart{
-  background:var(--soft-red);
-  color:#fff;
-}
-.icon-circle.cart.in-cart:hover{
-  background:var(--soft-red-dark);
-  color:#fff;
-}
+.icon-circle.cart.in-cart{background:var(--soft-red);color:#fff}
+.icon-circle.cart.in-cart:hover{background:var(--soft-red-dark);color:#fff}
 
 .product-info{padding:11px 2px}
 .product-name{font-size:12px;margin-bottom:7px}
@@ -153,17 +189,9 @@ button{cursor:pointer}
 .pdp-actions-float .icon-circle{width:40px;height:40px;font-size:16px;background:#ffffffeb;color:#25231f;}
 .pdp-actions-float .icon-circle.fav{background:var(--gold);color:#fff}
 .pdp-actions-float .icon-circle.cart{background:#ffffffeb;color:#25231f;font-size:15px;}
-.pdp-actions-float .icon-circle.cart:hover{background:var(--gold);color:#fff;}
-
-/* PDP-র কার্টে থাকা প্রোডাক্টের কার্ট বাটন — সফট লাল */
-.pdp-actions-float .icon-circle.cart.in-cart{
-  background:var(--soft-red);
-  color:#fff;
-}
-.pdp-actions-float .icon-circle.cart.in-cart:hover{
-  background:var(--soft-red-dark);
-  color:#fff;
-}
+.pdp-actions-float .icon-circle.cart:hover{background:var(--gold);color:#fff}
+.pdp-actions-float .icon-circle.cart.in-cart{background:var(--soft-red);color:#fff}
+.pdp-actions-float .icon-circle.cart.in-cart:hover{background:var(--soft-red-dark);color:#fff}
 
 .pdp-thumbs{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;scrollbar-color:#c9b69e transparent;}
 .pdp-thumb{flex:0 0 78px;height:78px;background:#f4f1ec;border:2px solid transparent;border-radius:5px;overflow:hidden;cursor:pointer;padding:0;transition:border-color .2s, transform .2s;}
@@ -296,10 +324,7 @@ button{cursor:pointer}
 .cart-qty{display:flex;align-items:center;gap:6px;}
 .cart-qty button{width:24px;height:24px;border:1px solid var(--line);background:white;font-size:12px;border-radius:2px;}
 .cart-qty b{font-size:11px;min-width:16px;text-align:center;}
-.cart-remove{
-  border:0;background:none;color:var(--soft-red);font-size:10px;
-  padding:0;margin-left:auto;text-decoration:underline;
-}
+.cart-remove{border:0;background:none;color:var(--soft-red);font-size:10px;padding:0;margin-left:auto;text-decoration:underline;}
 .cart-remove:hover{color:var(--soft-red-dark);}
 .cart-total{display:flex;justify-content:space-between;margin:20px 0;font-weight:bold;font-size:14px;}
 
@@ -313,26 +338,84 @@ button{cursor:pointer}
 .suggest-name{font-size:10px;margin-bottom:4px;font-weight:600}
 .suggest-price{font-size:10px;color:var(--gold);font-weight:bold}
 
-.fav-panel{
-  position:fixed; right:-420px; top:0; bottom:0;
-  width:min(390px,100%); background:#fffdf9;
-  z-index:61; padding:25px;
-  box-shadow:-10px 0 35px #0002;
-  transition:right .3s; overflow:auto;
-  display:flex; flex-direction:column;
-}
+.fav-panel{position:fixed;right:-420px;top:0;bottom:0;width:min(390px,100%);background:#fffdf9;z-index:61;padding:25px;box-shadow:-10px 0 35px #0002;transition:right .3s;overflow:auto;display:flex;flex-direction:column;}
 .fav-panel.open{right:0}
-.fav-items{flex:1; overflow-y:auto}
-.fav-item{
-  display:flex; gap:12px; padding:15px 0;
-  border-bottom:1px solid var(--line);
-  cursor:pointer;
-}
-.fav-item img{width:65px; height:75px; object-fit:cover; background:#eee}
-.fav-item p{font-size:11px; line-height:1.6}
+.fav-items{flex:1;overflow-y:auto}
+.fav-item{display:flex;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);cursor:pointer;}
+.fav-item img{width:65px;height:75px;object-fit:cover;background:#eee}
+.fav-item p{font-size:11px;line-height:1.6}
 
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#292722;color:white;padding:12px 18px;font-size:11px;z-index:100;display:none;border-radius:4px;}
 .toast.show{display:block}
+
+/* —— কার্ট টোস্ট (চূড়ান্ত ডিজাইন) —— */
+.cart-toast{
+  position:fixed;
+  top:80px;
+  right:0;
+  background:#fffdf9;
+  color:#25231f;
+  border:1px solid #e9e3da;
+  border-right:0;
+  border-radius:10px 0 0 10px;
+  padding:8px 12px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  box-shadow:-3px 3px 12px #0000000d;
+  transform:translateX(140px);
+  opacity:0;
+  transition:transform .4s cubic-bezier(.4,0,.2,1), opacity .4s;
+  z-index:1000;
+  min-width:58px;
+}
+.cart-toast.show{transform:translateX(0);opacity:1;}
+.cart-toast-icon-wrap{
+  position:relative;
+  width:44px;
+  height:30px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.cart-toast-icon{
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#c97b6b 0%,#e8a48f 100%);
+  color:#fff;
+  display:grid;
+  place-items:center;
+  font-size:13px;
+  box-shadow:0 2px 8px #c97b6b45;
+  flex-shrink:0;
+}
+.cart-toast-number{
+  position:absolute;
+  left:22px;
+  top:50%;
+  transform:translateY(-50%);
+  width:16px;
+  height:16px;
+  border-radius:50%;
+  background:#24221f;
+  color:#fff;
+  font-size:9px;
+  font-weight:900;
+  display:grid;
+  place-items:center;
+  line-height:1;
+  border:1.5px solid #fffdf9;
+  box-shadow:0 1px 3px #00000030;
+}
+.cart-toast-amount{
+  font-size:11px;
+  font-weight:bold;
+  color:#c97b6b;
+  line-height:1;
+  text-align:center;
+}
 
 @media(max-width:760px){
   .nav{padding:11px 4%;gap:10px;}
@@ -340,12 +423,14 @@ button{cursor:pointer}
   .brand small{font-size:8px;letter-spacing:2px;}
   .navlinks{display:none}
   .actions{gap:4px;}
-  .search{width:90px;padding:6px 8px;font-size:9px;}
-  .search:focus{width:110px;}
   .iconbtn{width:30px;height:30px;font-size:13px;}
   .signin-btn{padding:5px 8px;font-size:9px;gap:3px;}
   .signin-btn span{display:none;}
   .signin-btn i{font-size:12px;}
+  .search-icon-btn{width:30px;height:30px;font-size:12px;}
+  .search-input-wrap.open{width:150px;}
+  .search-input-wrap input{font-size:9px;padding:6px 30px 6px 10px;}
+  .search-input-wrap .search-clear{right:34px;font-size:12px;}
 
   .hero{padding:0 3%;margin-top:12px}
   .hero-inner{min-height:360px;padding:8%}
@@ -378,8 +463,9 @@ button{cursor:pointer}
   .hero h1{font-size:36px}
   .pdp-main-img{height:280px}
   .photo-actions .icon-circle{width:28px;height:28px;font-size:12px}
-  .search{width:80px;font-size:8px;}
   .iconbtn{width:28px;height:28px;font-size:12px;}
+  .search-icon-btn{width:28px;height:28px;font-size:11px;}
+  .search-input-wrap.open{width:130px;}
 }
 </style>
 </head>
@@ -397,7 +483,17 @@ button{cursor:pointer}
       <a href="#about">ABOUT</a>
     </div>
     <div class="actions">
-      <input id="search" class="search" placeholder="খুঁজুন..." oninput="renderProducts()">
+      <!-- নতুন সার্চ: আইকন → ক্লিকে বড় হয় -->
+      <div class="search-wrap" id="searchWrap">
+        <div class="search-input-wrap" id="searchInputWrap">
+          <input id="search" placeholder="প্রোডাক্ট খুঁজুন..." oninput="renderProducts()">
+          <button class="search-clear" onclick="clearSearch()">×</button>
+        </div>
+        <button class="search-icon-btn" onclick="toggleSearch()" aria-label="Search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </div>
+
       <button class="signin-btn" onclick="openSignin()" title="Account">
         <i class="fa-solid fa-user"></i><span>Sign In</span>
       </button>
@@ -749,6 +845,17 @@ button{cursor:pointer}
   <div class="fav-items" id="favItems"></div>
 </aside>
 
+<!-- কার্ট টোস্ট (চূড়ান্ত ডিজাইন) -->
+<div class="cart-toast" id="cartToast">
+  <div class="cart-toast-icon-wrap">
+    <div class="cart-toast-icon">
+      <i class="fa-solid fa-bag-shopping"></i>
+    </div>
+    <span class="cart-toast-number" id="toastCount">0</span>
+  </div>
+  <div class="cart-toast-amount">৳<span id="toastAmount">0</span></div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -802,6 +909,20 @@ let activeFilter="All",current=null,qty=1,cart=[],favorites=[];
 let recommendedSizeValue=null,currentUnit="cm",cartPopupProduct=null;
 let userAccount=null;
 function money(n){return "৳"+n.toLocaleString("en-BD")}
+
+/* —— নতুন সার্চ টগল —— */
+function toggleSearch(){
+  const wrap=document.getElementById("searchInputWrap");
+  wrap.classList.toggle("open");
+  if(wrap.classList.contains("open")){
+    setTimeout(()=>document.getElementById("search").focus(),100);
+  }
+}
+function clearSearch(){
+  document.getElementById("search").value="";
+  renderProducts();
+  document.getElementById("search").focus();
+}
 
 /* SIGN IN */
 function openSignin(){document.getElementById("signinModal").classList.add("show");}
@@ -860,10 +981,8 @@ function renderProductDetail(id){
   const isF=favorites.includes(p.id);
   fb.classList.toggle("fav",isF); fb.textContent=isF?"♥":"♡";
 
-  // PDP-র কার্ট বাটনে in-cart ক্লাস
   const cb=document.getElementById("pdpCartBtn");
-  const inCart=cart.some(x=>x.id===p.id);
-  cb.classList.toggle("in-cart",inCart);
+  cb.classList.toggle("in-cart", cart.some(x=>x.id===p.id));
 
   renderPdpSlider(p);
 }
@@ -916,6 +1035,7 @@ function addFromCartPopup(){
   const f=cart.find(x=>x.id===cartPopupProduct.id&&x.size===sz);
   if(f) f.qty+=qty; else cart.push({...cartPopupProduct,size:sz,qty});
   updateCart(); closeCartPopup(); toast("কার্টে যোগ হয়েছে");
+  showCartToast();
 }
 
 function renderOffers(){
@@ -1141,8 +1261,6 @@ function updateCart(){
     :'<p class="sub" style="padding:20px 0">আপনার কার্ট এখনো খালি।</p>';
   document.getElementById("cartTotal").textContent=money(cart.reduce((s,x)=>s+x.price*x.qty,0));
   renderSuggestions();
-
-  // কার্ট আপডেট হলে গ্রিড ও PDP-র কার্ট বাটন রিফ্রেশ
   renderProducts();
   if(current){
     const cb=document.getElementById("pdpCartBtn");
@@ -1175,9 +1293,7 @@ function renderSuggestions(){
     </div>`).join("");
 }
 
-function toggleFavPanel(v){
-  document.getElementById("favPanel").classList.toggle("open",v);
-}
+function toggleFavPanel(v){ document.getElementById("favPanel").classList.toggle("open",v); }
 function updateFavPanel(){
   document.getElementById("favCount").textContent=favorites.length;
   const el=document.getElementById("favItems");
@@ -1210,6 +1326,20 @@ function addCurrentToCart(){
   const f=cart.find(x=>x.id===current.id&&x.size===sz);
   if(f) f.qty+=qty; else cart.push({...current,size:sz,qty});
   updateCart(); closeModal(); toast("কার্টে যোগ হয়েছে");
+  showCartToast();
+}
+
+/* —— কার্ট টোস্ট দেখানো —— */
+let cartToastTimer;
+function showCartToast(){
+  const count = cart.reduce((s,x)=>s+x.qty,0);
+  const amount = cart.reduce((s,x)=>s+x.price*x.qty,0);
+  document.getElementById("toastCount").textContent = count;
+  document.getElementById("toastAmount").textContent = amount.toLocaleString("en-BD");
+  const toast = document.getElementById("cartToast");
+  toast.classList.add("show");
+  clearTimeout(cartToastTimer);
+  cartToastTimer = setTimeout(()=>toast.classList.remove("show"), 2500);
 }
 
 let toastTimer;
@@ -1219,6 +1349,14 @@ function toast(msg){
   clearTimeout(toastTimer);
   toastTimer=setTimeout(()=>t.classList.remove("show"),2300);
 }
+
+/* সার্চ বাইরে ক্লিকে বন্ধ */
+document.addEventListener("click", function(e){
+  const wrap = document.getElementById("searchWrap");
+  if(wrap && !wrap.contains(e.target)){
+    document.getElementById("searchInputWrap").classList.remove("open");
+  }
+});
 
 renderProducts(); renderOffers(); updateCart(); updateFavPanel();
 window.addEventListener("hashchange",handleRoute);

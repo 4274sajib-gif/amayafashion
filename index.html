@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f4ef">
+<title>Amaya Fashion Hub | Your Style, Your Fashion</title>
+<style>
+:root{
+  --ink:#25231f; --muted:#77736c; --cream:#f7f4ef; --paper:#fffdfa;
+  --line:#e9e3da; --gold:#a77b45; --dark:#24221f;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:Arial,"Noto Sans Bengali",sans-serif;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.topline{
+  background:#292722; color:#fff; text-align:center;
+  padding:9px 12px; font-size:11px; letter-spacing:1.4px;
+}
+.header{
+  position:sticky; top:0; z-index:20;
+  background:#fffdfaf2; backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  max-width:1200px; margin:auto; padding:17px 5%;
+  display:flex; align-items:center; justify-content:space-between; gap:20px;
+}
+.brand{
+  font-family:Georgia,serif; font-size:22px; letter-spacing:.4px; font-weight:bold;
+}
+.brand small{
+  display:block; font:9px Arial,sans-serif;
+  letter-spacing:3px; color:var(--gold); margin-top:4px;
+}
+.navlinks{display:flex; gap:25px; font-size:12px; letter-spacing:1px}
+.navlinks a{color:var(--ink); text-decoration:none}
+.actions{display:flex; gap:9px; align-items:center}
+.iconbtn{
+  border:1px solid var(--line); background:white; border-radius:50%;
+  width:37px; height:37px; display:grid; place-items:center;
+  font-size:16px; position:relative;
+}
+.count{
+  position:absolute; right:-4px; top:-5px;
+  background:var(--gold); color:white; border-radius:50%;
+  font-size:9px; min-width:16px; height:16px;
+  display:grid; place-items:center;
+}
+
+/* HERO */
+.hero{max-width:1200px; margin:24px auto 0; padding:0 5%}
+.hero-inner{
+  min-height:410px;
+  background:linear-gradient(90deg,rgba(24,22,19,.68),rgba(24,22,19,.06)),
+  url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=85') center 42%/cover;
+  border-radius:4px;
+  display:flex; align-items:center; padding:7%; color:white;
+}
+.eyebrow{
+  font-size:10px; letter-spacing:3px; text-transform:uppercase; color:#e6c79d;
+}
+.hero h1{
+  font:clamp(38px,6vw,66px)/1.04 Georgia,serif;
+  max-width:520px; margin:18px 0;
+}
+.hero p{max-width:390px; color:#f1ece5; line-height:1.7; font-size:13px}
+.primary{
+  background:var(--gold); border:1px solid var(--gold); color:white;
+  padding:13px 23px; letter-spacing:1px; font-size:10px; text-transform:uppercase;
+}
+
+/* SECTIONS */
+.section{max-width:1200px; margin:76px auto; padding:0 5%}
+.section-head{text-align:center; margin-bottom:30px}
+.kicker{
+  font-size:9px; letter-spacing:3px; color:var(--gold); text-transform:uppercase;
+}
+.section h2{font:34px Georgia,serif; margin:10px 0}
+.sub{font-size:12px; color:var(--muted); line-height:1.6}
+
+/* CATEGORIES */
+.categories{display:grid; grid-template-columns:repeat(4,1fr); gap:13px}
+.cat{height:160px; position:relative; overflow:hidden; background:#eee; cursor:pointer}
+.cat img{width:100%; height:100%; object-fit:cover; transition:transform .4s}
+.cat:hover img{transform:scale(1.06)}
+.cat span{
+  position:absolute; bottom:0; left:0; right:0;
+  padding:20px 12px 12px; color:white;
+  background:linear-gradient(transparent,#0009);
+  font:20px Georgia,serif;
+}
+
+/* TOOLBAR & GRID */
+.toolbar{
+  display:flex; justify-content:center; align-items:center;
+  gap:12px; margin-bottom:20px; flex-wrap:wrap;
+}
+.filters{display:flex; gap:7px; flex-wrap:wrap}
+.filter{
+  border:1px solid var(--line); background:white;
+  padding:9px 13px; font-size:10px; color:var(--muted);
+}
+.filter.active{
+  background:var(--dark); color:white; border-color:var(--dark);
+}
+.grid{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:22px 14px;
+}
+.product{min-width:0; cursor:pointer}
+.product-photo{
+  height:270px; background:#f4f1ec;
+  position:relative; overflow:hidden;
+}
+.product-photo img{
+  width:100%; height:100%; object-fit:cover;
+  transition:transform .35s;
+}
+.product:hover .product-photo img{transform:scale(1.04)}
+.tag{
+  position:absolute; top:10px; left:10px;
+  background:white; padding:6px 8px;
+  font-size:8px; letter-spacing:1px;
+}
+.heart{
+  position:absolute; right:10px; top:8px;
+  border:0; background:#ffffffd9;
+  border-radius:50%; width:29px; height:29px;
+  display:grid; place-items:center; font-size:14px;
+  transition:all .2s;
+}
+.heart.fav{background:#a77b45; color:white}
+.product-info{padding:11px 2px}
+.product-name{font-size:12px; margin-bottom:7px}
+.price{font-size:12px; font-weight:bold}
+.old{color:#aaa; text-decoration:line-through; font-size:10px; margin-left:6px}
+.stars{font-size:10px; color:#a77b45; margin-top:6px}
+.quick{
+  margin-top:9px; width:100%; padding:9px;
+  background:transparent; border:1px solid var(--line);
+  font-size:9px; letter-spacing:1px;
+}
+.quick:hover{background:var(--dark); color:white}
+
+/* BANNER & NEWSLETTER */
+.banner{
+  background:#eee8de; display:grid;
+  grid-template-columns:1fr 1fr; min-height:260px;
+}
+.banner img{width:100%; height:100%; object-fit:cover; max-height:320px}
+.banner-copy{
+  padding:35px; display:flex; flex-direction:column; justify-content:center;
+}
+.banner-copy h2{font:32px Georgia,serif; margin:10px 0}
+.newsletter{text-align:center; background:#f6f2ec; padding:45px 20px}
+.newsletter input{
+  padding:13px; border:1px solid var(--line);
+  width:min(270px,60%); background:white; font-size:11px;
+}
+.newsletter button{
+  padding:14px 17px; border:0; background:var(--dark);
+  color:white; font-size:10px;
+}
+
+/* FOOTER */
+.footer{background:#24221f; color:#eee; padding:40px 5% 22px}
+.footgrid{
+  max-width:1100px; margin:auto;
+  display:grid; grid-template-columns:2fr 1fr 1fr; gap:30px;
+}
+.footer p,.footer a{color:#bcb6ad; font-size:11px; line-height:1.9; text-decoration:none}
+.footer h4{font:18px Georgia,serif}
+.copyright{
+  border-top:1px solid #49453f; margin:28px auto 0;
+  padding-top:17px; max-width:1100px;
+  color:#a9a39b; font-size:10px; text-align:center;
+}
+
+/* MODAL - BOTTOM SHEET STYLE */
+.modal{
+  display:none; position:fixed; inset:0;
+  background:#171512a8; z-index:50;
+  align-items:flex-end; justify-content:center;
+  padding:0;
+}
+.modal.show{display:flex}
+.modal-box{
+  background:#fffdf9; max-width:700px; width:100%;
+  display:grid; grid-template-columns:1fr 1fr;
+  position:relative; max-height:88vh; overflow:auto;
+  border-radius:16px 16px 0 0;
+  animation:slideUp .35s ease-out;
+}
+@keyframes slideUp{
+  from{transform:translateY(100%); opacity:.6}
+  to{transform:translateY(0); opacity:1}
+}
+.modal-image{
+  background:radial-gradient(ellipse at center,#fff 0%,#f2eee7 100%);
+  min-height:380px; display:flex; align-items:center; justify-content:center; overflow:hidden;
+}
+.modal-image img{
+  width:100%; height:100%; max-height:520px;
+  object-fit:contain; padding:22px; display:block;
+}
+.modal-info{padding:38px 28px; overflow-y:auto}
+.close{
+  position:absolute; right:12px; top:10px;
+  border:0; background:white; border-radius:50%;
+  width:32px; height:32px; font-size:18px;
+  z-index:2;
+}
+.modal-info h3{font:27px Georgia,serif; margin:8px 0}
+.modal-info p{font-size:12px; color:var(--muted); line-height:1.7}
+.size-row{display:flex; gap:8px; margin:10px 0 20px; flex-wrap:wrap; align-items:center}
+.size{
+  border:1px solid var(--line); background:white;
+  padding:9px 12px; font-size:10px;
+}
+.size.selected{border-color:var(--dark); background:var(--dark); color:white}
+.qty{display:flex; align-items:center; gap:14px; margin:18px 0}
+.qty button{width:28px; height:28px; border:1px solid var(--line); background:white}
+.modal-add{
+  width:100%; padding:14px; background:var(--dark);
+  color:white; border:0; font-size:10px; letter-spacing:1px;
+}
+
+/* FIND YOUR SIZE BUTTON */
+.find-size-btn{
+  border:1px solid var(--gold);
+  background:transparent;
+  color:var(--gold);
+  padding:9px 12px;
+  font-size:10px;
+  letter-spacing:.5px;
+  border-radius:2px;
+  transition:all .2s;
+  white-space:nowrap;
+}
+.find-size-btn:hover{
+  background:var(--gold);
+  color:white;
+}
+
+/* SIZE GUIDE POPUP */
+.size-modal{
+  display:none; position:fixed; inset:0;
+  background:#171512b8; z-index:70;
+  align-items:center; justify-content:center;
+  padding:18px;
+}
+.size-modal.show{display:flex}
+.size-modal-box{
+  background:#fffdf9;
+  max-width:480px; width:100%;
+  border-radius:12px;
+  padding:30px 26px;
+  position:relative;
+  animation:slideUp .3s ease-out;
+  max-height:90vh;
+  overflow-y:auto;
+}
+.size-modal-box h3{
+  font:24px Georgia,serif;
+  margin:0 0 6px;
+}
+.size-modal-box .sub{
+  margin-bottom:22px;
+}
+.size-form label{
+  display:block;
+  font-size:10px;
+  letter-spacing:1px;
+  color:var(--muted);
+  margin-bottom:6px;
+  margin-top:16px;
+}
+.size-form label:first-of-type{margin-top:0}
+.size-form input{
+  width:100%;
+  padding:11px 12px;
+  border:1px solid var(--line);
+  background:white;
+  font-size:12px;
+  outline:none;
+  border-radius:2px;
+}
+.size-form input:focus{border-color:var(--gold)}
+.size-form-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.size-modal-actions{
+  display:flex;
+  gap:10px;
+  margin-top:24px;
+}
+.size-modal-actions button{
+  flex:1;
+  padding:12px;
+  font-size:10px;
+  letter-spacing:1px;
+  border-radius:2px;
+}
+.btn-back{
+  background:white;
+  border:1px solid var(--line);
+  color:var(--ink);
+}
+.btn-next{
+  background:var(--dark);
+  border:1px solid var(--dark);
+  color:white;
+}
+.btn-next:hover{background:#3a3630}
+.size-result{
+  display:none;
+  text-align:center;
+  padding:10px 0;
+}
+.size-result.show{display:block}
+.size-result .recommended-label{
+  font-size:10px;
+  letter-spacing:2px;
+  color:var(--muted);
+  text-transform:uppercase;
+}
+.size-result .recommended-size{
+  font:56px Georgia,serif;
+  color:var(--gold);
+  margin:8px 0;
+}
+.size-result .recommended-note{
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.6;
+  margin-bottom:18px;
+}
+.size-result .btn-apply{
+  width:100%;
+  padding:13px;
+  background:var(--gold);
+  border:0;
+  color:white;
+  font-size:10px;
+  letter-spacing:1px;
+  border-radius:2px;
+}
+.size-result .btn-apply:hover{background:#8f6a3a}
+.step-indicator{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:18px;
+  font-size:9px;
+  letter-spacing:1px;
+  color:var(--muted);
+}
+.step-dot{
+  width:7px; height:7px;
+  border-radius:50%;
+  background:var(--line);
+}
+.step-dot.active{background:var(--gold)}
+
+/* UNIT TOGGLE - ডানপাশে */
+.unit-toggle{
+  display:flex;
+  align-items:center;
+  gap:0;
+  background:#f2eee7;
+  border-radius:30px;
+  padding:3px;
+  width:fit-content;
+}
+.unit-toggle button{
+  border:0;
+  background:transparent;
+  padding:7px 16px;
+  font-size:10px;
+  letter-spacing:1px;
+  border-radius:30px;
+  color:var(--muted);
+  transition:all .2s;
+}
+.unit-toggle button.active{
+  background:var(--dark);
+  color:white;
+}
+
+/* CART PANEL */
+.cart-panel{
+  position:fixed; right:-420px; top:0; bottom:0;
+  width:min(390px,100%); background:#fffdf9;
+  z-index:60; padding:25px;
+  box-shadow:-10px 0 35px #0002;
+  transition:right .3s; overflow:auto;
+  display:flex; flex-direction:column;
+}
+.cart-panel.open{right:0}
+.cart-head{
+  display:flex; justify-content:space-between; align-items:center;
+  border-bottom:1px solid var(--line); padding-bottom:15px;
+}
+.cart-items{flex:1; overflow-y:auto}
+.cart-item{
+  display:flex; gap:12px; padding:15px 0;
+  border-bottom:1px solid var(--line);
+}
+.cart-item img{width:65px; height:75px; object-fit:cover; background:#eee}
+.cart-item p{font-size:11px; line-height:1.6}
+.cart-total{
+  display:flex; justify-content:space-between;
+  margin:20px 0; font-weight:bold;
+}
+
+/* CART SUGGESTIONS */
+.cart-suggest{
+  border-top:1px solid var(--line);
+  padding-top:16px; margin-top:8px;
+}
+.cart-suggest h4{
+  font:14px Georgia,serif; margin:0 0 12px;
+  color:var(--muted); letter-spacing:.5px;
+}
+.suggest-scroll{
+  display:flex; gap:12px; overflow-x:auto;
+  padding-bottom:8px; scrollbar-width:thin;
+  scrollbar-color:#c9b69e transparent;
+}
+.suggest-card{
+  flex:0 0 110px; cursor:pointer;
+  background:#f5f1eb; border:1px solid #eee7dc;
+  border-radius:6px; overflow:hidden;
+  transition:transform .2s, box-shadow .2s;
+}
+.suggest-card:hover{transform:translateY(-3px); box-shadow:0 8px 18px #30231618}
+.suggest-card img{width:100%; height:90px; object-fit:cover; display:block}
+.suggest-info{padding:8px}
+.suggest-name{font-size:10px; margin-bottom:4px; font-weight:600}
+.suggest-price{font-size:10px; color:var(--gold); font-weight:bold}
+
+.toast{
+  position:fixed; bottom:20px; left:50%; transform:translateX(-50%);
+  background:#292722; color:white; padding:12px 18px;
+  font-size:11px; z-index:80; display:none;
+  border-radius:4px;
+}
+.toast.show{display:block}
+
+/* RESPONSIVE */
+@media(max-width:760px){
+  .nav{padding:13px 4%}
+  .brand{font-size:18px}
+  .navlinks{display:none}
+  .hero{padding:0 3%; margin-top:12px}
+  .hero-inner{min-height:360px; padding:8%}
+  .hero h1{font-size:43px}
+  .section{margin:55px auto; padding:0 4%}
+  .categories{grid-template-columns:repeat(2,1fr)}
+  .cat{height:140px}
+  .grid{grid-template-columns:repeat(2,1fr); gap:18px 10px}
+  .product-photo{height:230px}
+  .banner{grid-template-columns:1fr}
+  .banner img{height:210px}
+  .banner-copy{padding:25px}
+  .footgrid{grid-template-columns:1fr 1fr}
+  .footgrid>div:first-child{grid-column:1/-1}
+  .modal-box{grid-template-columns:1fr; max-width:100%}
+  .modal-image{min-height:240px; height:240px}
+  .modal-info{padding:22px}
+  .modal-info h3{font-size:22px}
+  .cart-panel{padding:20px}
+}
+@media(max-width:380px){
+  .product-photo{height:190px}
+  .hero h1{font-size:36px}
+  .actions{gap:5px}
+  .iconbtn{width:33px; height:33px}
+}
+</style>
+</head>
+<body>
+
+<div class="topline">নতুন কালেকশনে বিশেষ অফার · বাংলাদেশে ডেলিভারি</div>
+
+<header class="header">
+  <nav class="nav">
+    <div class="brand">Amaya Fashion Hub<small>YOUR STYLE, YOUR FASHION</small></div>
+    <div class="navlinks">
+      <a href="#home">HOME</a>
+      <a href="#offers">OFFERS</a>
+      <a href="#shop">SHOP</a>
+      <a href="#about">ABOUT</a>
+    </div>
+    <div class="actions">
+      <input id="search" class="search" placeholder="প্রোডাক্ট খুঁজুন..." oninput="renderProducts()" style="border:1px solid var(--line); padding:9px 12px; width:170px; font-size:11px; outline:none; background:white; border-radius:20px;">
+      <button class="iconbtn" onclick="toggleCart(true)" aria-label="Cart">♧<span class="count" id="cartCount">0</span></button>
+    </div>
+  </nav>
+</header>
+
+<main id="home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">The new season edit</div>
+        <h1>Wear Your<br>Own Story.</h1>
+        <p>নিজের স্টাইল, নিজের পরিচয়। প্রতিদিনের ফ্যাশনে খুঁজে নাও তোমার নিজস্বতা।</p>
+        <button class="primary" onclick="document.getElementById('shop').scrollIntoView()">Explore Collection</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFERS -->
+  <section class="section" id="offers">
+    <div class="section-head">
+      <div class="kicker">Limited time fashion event</div>
+      <h2>UP TO 70% OFF</h2>
+      <div class="sub">পছন্দের স্টাইলে দারুণ ছাড়। অফার শেষ হওয়ার আগেই নিজের পছন্দটি নিয়ে নাও।</div>
+    </div>
+    <div class="offer-grid" id="offerProducts" style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px;"></div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="section">
+    <div class="section-head">
+      <div class="kicker">Find your look</div>
+      <h2>Shop By Category</h2>
+    </div>
+    <div class="categories">
+      <div class="cat" onclick="filterProducts('Women')">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80">
+        <span>Women</span>
+      </div>
+      <div class="cat" onclick="filterProducts('Men')">
+        <img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=700&q=80">
+        <span>Men</span>
+      </div>
+      <div class="cat" onclick="filterProducts('Shoes')">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80">
+        <span>Shoes</span>
+      </div>
+      <div class="cat" onclick="filterProducts('Accessories')">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80">
+        <span>Accessories</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="section" id="shop">
+    <div class="section-head">
+      <div class="kicker">Curated for you</div>
+      <h2>Explore Our Collection</h2>
+      <div class="sub">নতুন পছন্দের ফ্যাশন খুঁজে নাও এক জায়গায়।</div>
+    </div>
+
+    <div class="toolbar">
+      <div class="filters">
+        <button class="filter active" onclick="filterProducts('All',this)">All</button>
+        <button class="filter" onclick="filterProducts('Women',this)">Women</button>
+        <button class="filter" onclick="filterProducts('Men',this)">Men</button>
+        <button class="filter" onclick="filterProducts('Shoes',this)">Shoes</button>
+        <button class="filter" onclick="filterProducts('Accessories',this)">Accessories</button>
+      </div>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="banner">
+      <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1000&q=85" alt="Fashion collection">
+      <div class="banner-copy">
+        <div class="kicker">Style that feels like you</div>
+        <h2>Everyday Looks.<br>Extraordinary You.</h2>
+        <p class="sub">স্টাইলিশ পোশাক, সুন্দর জুতা আর প্রয়োজনীয় অ্যাকসেসরিজ। তোমার প্রতিদিনের সাজ হোক আরও আত্মবিশ্বাসী।</p>
+        <button class="primary" style="align-self:flex-start" onclick="document.getElementById('shop').scrollIntoView()">Shop Now</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <div class="kicker">Stay in style</div>
+    <h2 style="font:30px Georgia,serif">Join Our Fashion Circle</h2>
+    <p class="sub">নতুন কালেকশন ও অফারের খবর পেতে যুক্ত থাকুন।</p>
+    <form onsubmit="event.preventDefault();toast('ধন্যবাদ! এটি ডেমো সাবস্ক্রিপশন।')">
+      <input type="email" placeholder="আপনার ইমেইল ঠিকানা" required>
+      <button>SUBSCRIBE</button>
+    </form>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footgrid">
+    <div>
+      <div class="brand" style="color:white">Amaya Fashion Hub<small>YOUR STYLE, YOUR FASHION</small></div>
+      <p>তোমার পছন্দের ফ্যাশন গন্তব্য। স্টাইল, স্বাচ্ছন্দ্য আর আত্মবিশ্বাসের একসাথে পথচলা।</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <p><a href="#shop">Shop All</a><br><a href="#offers">Offers</a><br><a href="#about">About Us</a></p>
+    </div>
+    <div>
+      <h4>Help</h4>
+      <p>যোগাযোগ<br>ডেলিভারি তথ্য<br>রিটার্ন ও এক্সচেঞ্জ<br>প্রাইভেসি পলিসি</p>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Amaya Fashion Hub. All rights reserved.</div>
+</footer>
+
+<!-- MODAL (BOTTOM SHEET) -->
+<div class="modal" id="productModal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal()">×</button>
+    <div class="modal-image"><img id="modalImg" src="" alt="Product"></div>
+    <div class="modal-info">
+      <div class="kicker">Amaya selection</div>
+      <h3 id="modalName"></h3>
+      <div class="price" id="modalPrice"></div>
+      <p id="modalDesc">সুন্দর ফিনিশিং ও আরামদায়ক কাপড়। দৈনন্দিন ব্যবহার ও বিশেষ মুহূর্তের জন্য উপযোগী।</p>
+      <div style="font-size:10px;letter-spacing:1px;margin-top:22px">SELECT SIZE</div>
+      <div class="size-row">
+        <button class="size selected" onclick="selectSize(this)">S</button>
+        <button class="size" onclick="selectSize(this)">M</button>
+        <button class="size" onclick="selectSize(this)">L</button>
+        <button class="size" onclick="selectSize(this)">XL</button>
+        <button class="find-size-btn" onclick="openSizeGuide()">Find Your Size</button>
+      </div>
+      <div class="qty">
+        <span style="font-size:11px">Quantity</span>
+        <button onclick="changeQty(-1)">−</button>
+        <b id="qtyValue">1</b>
+        <button onclick="changeQty(1)">+</button>
+      </div>
+      <button class="modal-add" onclick="addCurrentToCart()">ADD TO CART</button>
+    </div>
+  </div>
+</div>
+
+<!-- SIZE GUIDE POPUP (3 STEPS + UNIT TOGGLE ডানপাশে) -->
+<div class="size-modal" id="sizeGuideModal" onclick="if(event.target===this)closeSizeGuide()">
+  <div class="size-modal-box">
+    <button class="close" onclick="closeSizeGuide()" style="position:absolute;right:12px;top:10px;border:0;background:white;border-radius:50%;width:32px;height:32px;font-size:18px;">×</button>
+
+    <!-- Step indicator -->
+    <div class="step-indicator" id="stepIndicator">
+      <span class="step-dot active" id="dot1"></span> আপনার তথ্য
+      <span class="step-dot" id="dot2"></span> দর্জির মাপ
+      <span class="step-dot" id="dot3"></span> ফলাফল
+    </div>
+
+    <!-- Unit toggle ডানপাশে -->
+    <div style="display:flex; justify-content:flex-end; margin-bottom:18px;">
+      <div class="unit-toggle" id="unitToggle">
+        <button id="btnCm" class="active" onclick="setUnit('cm')">cm</button>
+        <button id="btnInch" onclick="setUnit('inch')">inch</button>
+      </div>
+    </div>
+
+    <!-- Step 1: Basic info -->
+    <div id="sizeStep1">
+      <h3>Find Your Size</h3>
+      <p class="sub">প্রথমে আপনার সাধারণ তথ্য দিন।</p>
+      <div class="size-form">
+        <div class="size-form-row">
+          <div>
+            <label id="labelHeight">Height (cm)</label>
+            <input type="number" id="userHeight" placeholder="যেমন: 165" min="100" max="220">
+          </div>
+          <div>
+            <label id="labelWeight">Weight (kg)</label>
+            <input type="number" id="userWeight" placeholder="যেমন: 55" min="30" max="150">
+          </div>
+        </div>
+        <label>Age</label>
+        <input type="number" id="userAge" placeholder="যেমন: 25" min="10" max="90">
+      </div>
+      <div class="size-modal-actions">
+        <button class="btn-back" onclick="closeSizeGuide()">Cancel</button>
+        <button class="btn-next" onclick="goToStep2()">Next</button>
+      </div>
+    </div>
+
+    <!-- Step 2: Tailor measurements -->
+    <div id="sizeStep2" style="display:none">
+      <h3>দর্জির মাপ</h3>
+      <p class="sub">একটি জামা বানাতে দর্জি যে মাপগুলো নেন, সেগুলো দিন।</p>
+      <div class="size-form">
+        <div class="size-form-row">
+          <div>
+            <label id="labelBust">বুকের ঘের (cm)</label>
+            <input type="number" id="userBust" placeholder="যেমন: 92" min="60" max="150">
+          </div>
+          <div>
+            <label id="labelWaist">কোমরের ঘের (cm)</label>
+            <input type="number" id="userWaist" placeholder="যেমন: 78" min="50" max="140">
+          </div>
+        </div>
+        <div class="size-form-row">
+          <div>
+            <label id="labelHip">নিতম্বের ঘের (cm)</label>
+            <input type="number" id="userHip" placeholder="যেমন: 98" min="60" max="160">
+          </div>
+          <div>
+            <label id="labelShoulder">কাঁধের চওড়া (cm)</label>
+            <input type="number" id="userShoulder" placeholder="যেমন: 40" min="30" max="60">
+          </div>
+        </div>
+        <div class="size-form-row">
+          <div>
+            <label id="labelSleeve">হাতের লম্বা (cm)</label>
+            <input type="number" id="userSleeve" placeholder="যেমন: 58" min="40" max="80">
+          </div>
+          <div>
+            <label id="labelLength">জামার লম্বা (cm)</label>
+            <input type="number" id="userLength" placeholder="যেমন: 70" min="40" max="120">
+          </div>
+        </div>
+      </div>
+      <div class="size-modal-actions">
+        <button class="btn-back" onclick="goToStep1()">Back</button>
+        <button class="btn-next" onclick="calculateSize()">Next</button>
+      </div>
+    </div>
+
+    <!-- Step 3: Result -->
+    <div id="sizeStep3" class="size-result">
+      <div class="recommended-label">Your Recommended Size</div>
+      <div class="recommended-size" id="recommendedSize">M</div>
+      <div class="recommended-note" id="recommendedNote"></div>
+      <button class="btn-apply" onclick="applyRecommendedSize()">Apply This Size</button>
+      <button class="btn-back" style="width:100%;margin-top:8px;padding:12px;" onclick="resetSizeGuide()">Try Again</button>
+    </div>
+  </div>
+</div>
+
+<!-- CART PANEL -->
+<aside class="cart-panel" id="cartPanel">
+  <div class="cart-head">
+    <h3 style="font:25px Georgia,serif">Your Bag</h3>
+    <button class="iconbtn" onclick="toggleCart(false)">×</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-total"><span>Subtotal</span><span id="cartTotal">৳0</span></div>
+  <button class="modal-add" onclick="checkout()">PROCEED TO CHECKOUT</button>
+  <p class="sub">ডেমো: অর্ডার ও পেমেন্ট চালু করতে পরবর্তীতে Backend সংযোগ করা হবে।</p>
+
+  <!-- CART SUGGESTIONS -->
+  <div class="cart-suggest" id="cartSuggest">
+    <h4>✨ You may also like</h4>
+    <div class="suggest-scroll" id="suggestScroll"></div>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const products = [
+  {id:1,name:"Soft Linen Shirt",cat:"Women",price:1250,old:1500,tag:"NEW",img:"https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=800&q=85"},
+  {id:2,name:"Classic Everyday Shirt",cat:"Men",price:1450,old:0,tag:"",img:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=85"},
+  {id:3,name:"Minimal White Sneakers",cat:"Shoes",price:2200,old:2600,tag:"SALE",img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=85"},
+  {id:4,name:"Everyday Shoulder Bag",cat:"Accessories",price:1850,old:0,tag:"",img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=85"},
+  {id:5,name:"Elegant Summer Dress",cat:"Women",price:1950,old:2300,tag:"POPULAR",img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=85"},
+  {id:6,name:"Casual Streetwear Tee",cat:"Men",price:850,old:0,tag:"",img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=85"},
+  {id:7,name:"Classic Leather Sneakers",cat:"Shoes",price:2750,old:0,tag:"NEW",img:"https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=85"},
+  {id:8,name:"Minimal Wrist Watch",cat:"Accessories",price:1650,old:1950,tag:"SALE",img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=85"}
+];
+
+let activeFilter = "All", current = null, qty = 1, cart = [], favorites = [];
+let recommendedSizeValue = null;
+let currentUnit = "cm";
+
+function money(n){return "৳" + n.toLocaleString("en-BD")}
+
+/* OFFERS */
+function renderOffers(){
+  const deals = [
+    {id:1,name:"Soft Linen Shirt",price:450,old:1500,off:70,img:"https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=700&q=85"},
+    {id:5,name:"Elegant Summer Dress",price:690,old:2300,off:70,img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=85"},
+    {id:8,name:"Minimal Wrist Watch",price:585,old:1950,off:70,img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=85"}
+  ];
+  document.getElementById("offerProducts").innerHTML = deals.map(d => `
+    <article class="offer-card" style="background:#f5f1eb; display:grid; grid-template-columns:42% 1fr; min-height:170px; overflow:hidden; border:1px solid #eee7dc; border-radius:6px;">
+      <img src="${d.img}" alt="${d.name}" style="width:100%;height:100%;object-fit:cover;">
+      <div style="padding:16px 12px; display:flex; flex-direction:column; justify-content:center;">
+        <span style="align-self:flex-start; background:#a34f3e; color:white; font-size:8px; letter-spacing:1px; padding:5px 7px; margin-bottom:9px;">${d.off}% OFF</span>
+        <h3 style="font:17px Georgia,serif; margin:0 0 8px;">${d.name}</h3>
+        <div><span style="font-size:12px; font-weight:bold;">${money(d.price)}</span><span style="font-size:10px; color:#999; text-decoration:line-through; margin-left:5px;">${money(d.old)}</span></div>
+        <button onclick="openOffer(${d.id},${d.price},${d.old})" style="margin-top:11px; align-self:flex-start; background:#28231f; color:white; border:0; padding:9px 12px; font-size:8px; letter-spacing:1px;">VIEW OFFER</button>
+      </div>
+    </article>
+  `).join("");
+}
+
+function openOffer(id, price, old){
+  const p = products.find(x => x.id === id);
+  if(!p) return;
+  current = {...p, price, old};
+  qty = 1;
+  document.getElementById("modalImg").src = current.img;
+  document.getElementById("modalName").textContent = current.name;
+  document.getElementById("modalPrice").textContent = money(price) + "  (অফার মূল্য)";
+  document.getElementById("modalDesc").textContent = "বিশেষ অফার মূল্য। স্টক ও চূড়ান্ত মূল্য অর্ডারের সময় নিশ্চিত করা হবে।";
+  document.getElementById("qtyValue").textContent = qty;
+  document.querySelectorAll(".size").forEach((b,i) => b.classList.toggle("selected", i===0));
+  document.getElementById("productModal").classList.add("show");
+}
+
+/* PRODUCTS RENDER */
+function renderProducts(){
+  const q = document.getElementById("search").value.toLowerCase();
+  const list = products.filter(p =>
+    (activeFilter === "All" || p.cat === activeFilter) &&
+    (p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q))
+  );
+  document.getElementById("productGrid").innerHTML = list.map(p => {
+    const isFav = favorites.includes(p.id);
+    return `
+    <article class="product" onclick="openProduct(${p.id})">
+      <div class="product-photo">
+        <img src="${p.img}" alt="${p.name}">
+        ${p.tag ? `<span class="tag">${p.tag}</span>` : ""}
+        <button class="heart ${isFav ? 'fav' : ''}" onclick="event.stopPropagation();toggleFav(${p.id}, this)">${isFav ? '♥' : '♡'}</button>
+      </div>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <span class="price">${money(p.price)}</span>
+        ${p.old ? `<span class="old">${money(p.old)}</span>` : ""}
+        <div class="stars">★★★★★ <span style="color:#999"> (New)</span></div>
+        <button class="quick" onclick="event.stopPropagation();openProduct(${p.id})">QUICK VIEW</button>
+      </div>
+    </article>
+  `}).join("") || '<p class="sub">কোনো প্রোডাক্ট পাওয়া যায়নি।</p>';
+}
+
+function toggleFav(id, btn){
+  if(favorites.includes(id)){
+    favorites = favorites.filter(f => f !== id);
+    btn.classList.remove('fav');
+    btn.textContent = '♡';
+    toast('পছন্দের তালিকা থেকে সরানো হয়েছে');
+  } else {
+    favorites.push(id);
+    btn.classList.add('fav');
+    btn.textContent = '♥';
+    toast('পছন্দের তালিকায় যোগ করা হয়েছে');
+  }
+}
+
+function filterProducts(cat, btn){
+  activeFilter = cat;
+  document.querySelectorAll(".filter").forEach(b => b.classList.toggle("active", b.textContent === cat));
+  if(btn && btn.classList.contains("filter")) btn.classList.add("active");
+  document.getElementById("shop").scrollIntoView({behavior:"smooth"});
+  renderProducts();
+}
+
+/* MODAL */
+function openProduct(id){
+  current = products.find(p => p.id === id);
+  if(!current) return;
+  qty = 1;
+  document.getElementById("modalImg").src = current.img;
+  document.getElementById("modalName").textContent = current.name;
+  document.getElementById("modalPrice").textContent = money(current.price);
+  document.getElementById("qtyValue").textContent = qty;
+  document.querySelectorAll(".size").forEach((b,i) => b.classList.toggle("selected", i===0));
+  document.getElementById("productModal").classList.add("show");
+}
+
+function closeModal(){document.getElementById("productModal").classList.remove("show")}
+function selectSize(b){
+  document.querySelectorAll(".size").forEach(x => x.classList.remove("selected"));
+  b.classList.add("selected");
+}
+function changeQty(n){qty = Math.max(1, qty + n); document.getElementById("qtyValue").textContent = qty}
+
+/* UNIT CONVERSION HELPERS */
+const CM_TO_INCH = 0.393701;
+function toCm(value, unit){
+  return unit === "inch" ? value / CM_TO_INCH : value;
+}
+
+function setUnit(unit){
+  currentUnit = unit;
+  document.getElementById("btnCm").classList.toggle("active", unit === "cm");
+  document.getElementById("btnInch").classList.toggle("active", unit === "inch");
+
+  const unitText = unit === "cm" ? "cm" : "inch";
+
+  // Update labels
+  document.getElementById("labelHeight").textContent = `Height (${unitText})`;
+  document.getElementById("labelBust").textContent = `বুকের ঘের (${unitText})`;
+  document.getElementById("labelWaist").textContent = `কোমরের ঘের (${unitText})`;
+  document.getElementById("labelHip").textContent = `নিতম্বের ঘের (${unitText})`;
+  document.getElementById("labelShoulder").textContent = `কাঁধের চওড়া (${unitText})`;
+  document.getElementById("labelSleeve").textContent = `হাতের লম্বা (${unitText})`;
+  document.getElementById("labelLength").textContent = `জামার লম্বা (${unitText})`;
+
+  // Update placeholders
+  const ph = (cmVal) => unit === "cm" ? cmVal : Math.round(cmVal * CM_TO_INCH * 10) / 10;
+  document.getElementById("userHeight").placeholder = `যেমন: ${ph(165)}`;
+  document.getElementById("userBust").placeholder = `যেমন: ${ph(92)}`;
+  document.getElementById("userWaist").placeholder = `যেমন: ${ph(78)}`;
+  document.getElementById("userHip").placeholder = `যেমন: ${ph(98)}`;
+  document.getElementById("userShoulder").placeholder = `যেমন: ${ph(40)}`;
+  document.getElementById("userSleeve").placeholder = `যেমন: ${ph(58)}`;
+  document.getElementById("userLength").placeholder = `যেমন: ${ph(70)}`;
+
+  // Convert existing input values
+  convertInput("userHeight", unit);
+  convertInput("userBust", unit);
+  convertInput("userWaist", unit);
+  convertInput("userHip", unit);
+  convertInput("userShoulder", unit);
+  convertInput("userSleeve", unit);
+  convertInput("userLength", unit);
+}
+
+function convertInput(id, targetUnit){
+  const el = document.getElementById(id);
+  const val = parseFloat(el.value);
+  if(!val) return;
+  const converted = targetUnit === "cm" ? val / CM_TO_INCH : val * CM_TO_INCH;
+  el.value = Math.round(converted * 10) / 10;
+}
+
+/* SIZE GUIDE - 3 STEPS */
+function updateStepIndicator(step){
+  document.getElementById("dot1").classList.toggle("active", step >= 1);
+  document.getElementById("dot2").classList.toggle("active", step >= 2);
+  document.getElementById("dot3").classList.toggle("active", step >= 3);
+}
+
+function openSizeGuide(){
+  document.getElementById("sizeStep1").style.display = "block";
+  document.getElementById("sizeStep2").style.display = "none";
+  document.getElementById("sizeStep3").classList.remove("show");
+  document.getElementById("unitToggle").parentElement.style.display = "flex";
+  clearSizeInputs();
+  setUnit("cm");
+  updateStepIndicator(1);
+  document.getElementById("sizeGuideModal").classList.add("show");
+}
+
+function closeSizeGuide(){
+  document.getElementById("sizeGuideModal").classList.remove("show");
+}
+
+function clearSizeInputs(){
+  ["userHeight","userWeight","userAge","userBust","userWaist","userHip","userShoulder","userSleeve","userLength"].forEach(id => {
+    const el = document.getElementById(id);
+    if(el) el.value = "";
+  });
+}
+
+function resetSizeGuide(){
+  document.getElementById("sizeStep1").style.display = "block";
+  document.getElementById("sizeStep2").style.display = "none";
+  document.getElementById("sizeStep3").classList.remove("show");
+  document.getElementById("unitToggle").parentElement.style.display = "flex";
+  clearSizeInputs();
+  setUnit("cm");
+  updateStepIndicator(1);
+}
+
+function goToStep1(){
+  document.getElementById("sizeStep1").style.display = "block";
+  document.getElementById("sizeStep2").style.display = "none";
+  document.getElementById("sizeStep3").classList.remove("show");
+  document.getElementById("unitToggle").parentElement.style.display = "flex";
+  updateStepIndicator(1);
+}
+
+function goToStep2(){
+  const height = parseFloat(document.getElementById("userHeight").value);
+  const weight = parseFloat(document.getElementById("userWeight").value);
+  const age = parseFloat(document.getElementById("userAge").value);
+
+  if(!height || !weight || !age){
+    toast("অনুগ্রহ করে উচ্চতা, ওজন ও বয়স দিন");
+    return;
+  }
+
+  document.getElementById("sizeStep1").style.display = "none";
+  document.getElementById("sizeStep2").style.display = "block";
+  document.getElementById("sizeStep3").classList.remove("show");
+  updateStepIndicator(2);
+}
+
+function calculateSize(){
+  const heightRaw = parseFloat(document.getElementById("userHeight").value);
+  const weight = parseFloat(document.getElementById("userWeight").value);
+  const age = parseFloat(document.getElementById("userAge").value);
+  const bustRaw = parseFloat(document.getElementById("userBust").value);
+  const waistRaw = parseFloat(document.getElementById("userWaist").value);
+  const hipRaw = parseFloat(document.getElementById("userHip").value);
+  const shoulderRaw = parseFloat(document.getElementById("userShoulder").value);
+  const sleeveRaw = parseFloat(document.getElementById("userSleeve").value);
+  const lengthRaw = parseFloat(document.getElementById("userLength").value);
+
+  if(!bustRaw || !waistRaw || !hipRaw || !shoulderRaw || !sleeveRaw || !lengthRaw){
+    toast("অনুগ্রহ করে সব দর্জির মাপ দিন");
+    return;
+  }
+
+  const height = toCm(heightRaw, currentUnit);
+  const bust = toCm(bustRaw, currentUnit);
+  const waist = toCm(waistRaw, currentUnit);
+  const hip = toCm(hipRaw, currentUnit);
+  const shoulder = toCm(shoulderRaw, currentUnit);
+  const sleeve = toCm(sleeveRaw, currentUnit);
+  const length = toCm(lengthRaw, currentUnit);
+
+  let size = "M";
+  let note = "";
+
+  if(bust < 84){
+    size = "S";
+  } else if(bust < 92){
+    size = "M";
+  } else if(bust < 100){
+    size = "L";
+  } else {
+    size = "XL";
+  }
+
+  if(waist < 68){
+    if(size === "M") size = "S";
+    else if(size === "L") size = "M";
+    else if(size === "XL") size = "L";
+  } else if(waist > 90){
+    if(size === "S") size = "M";
+    else if(size === "M") size = "L";
+    else if(size === "L") size = "XL";
+  } else if(waist > 80){
+    if(size === "S") size = "M";
+    else if(size === "M") size = "L";
+  }
+
+  if(hip < 90){
+    if(size === "M") size = "S";
+    else if(size === "L") size = "M";
+    else if(size === "XL") size = "L";
+  } else if(hip > 110){
+    if(size === "S") size = "M";
+    else if(size === "M") size = "L";
+    else if(size === "L") size = "XL";
+  } else if(hip > 100){
+    if(size === "S") size = "M";
+    else if(size === "M") size = "L";
+  }
+
+  if(shoulder < 36){
+    if(size === "M") size = "S";
+    else if(size === "L") size = "M";
+  } else if(shoulder > 46){
+    if(size === "S") size = "M";
+    else if(size === "M") size = "L";
+    else if(size === "L") size = "XL";
+  }
+
+  if(height < 155 && weight < 50){
+    if(size === "M") size = "S";
+  }
+  if(height > 175 && weight > 75){
+    if(size === "M") size = "L";
+    else if(size === "L") size = "XL";
+  }
+
+  if(age < 18){
+    if(size === "L") size = "M";
+    else if(size === "XL") size = "L";
+  }
+
+  const unitText = currentUnit === "cm" ? "cm" : "inch";
+  note = `আপনার বুকের ঘের ${bustRaw}${unitText}, কোমরের ঘের ${waistRaw}${unitText}, নিতম্বের ঘের ${hipRaw}${unitText}, কাঁধের চওড়া ${shoulderRaw}${unitText}, হাতের লম্বা ${sleeveRaw}${unitText} ও জামার লম্বা ${lengthRaw}${unitText} অনুযায়ী, ${size} সাইজ সবচেয়ে ভালো ফিট হবে।`;
+
+  if(bust >= 100 || waist >= 90){
+    note += " আপনার শরীরের গড়ন অনুযায়ী XL সাইজ বেশি আরামদায়ক হতে পারে।";
+  }
+
+  recommendedSizeValue = size;
+  document.getElementById("recommendedSize").textContent = size;
+  document.getElementById("recommendedNote").textContent = note;
+  document.getElementById("sizeStep2").style.display = "none";
+  document.getElementById("sizeStep3").classList.add("show");
+  document.getElementById("unitToggle").parentElement.style.display = "none";
+  updateStepIndicator(3);
+}
+
+function applyRecommendedSize(){
+  if(recommendedSizeValue){
+    document.querySelectorAll(".size").forEach(b => {
+      b.classList.toggle("selected", b.textContent === recommendedSizeValue);
+    });
+    closeSizeGuide();
+    toast(`${recommendedSizeValue} সাইজ নির্বাচন করা হয়েছে`);
+  }
+}
+
+/* CART */
+function addCurrentToCart(){
+  const size = document.querySelector(".size.selected")?.textContent || "S";
+  const found = cart.find(x => x.id === current.id && x.size === size);
+  if(found) found.qty += qty;
+  else cart.push({...current, size, qty});
+  updateCart();
+  closeModal();
+  toast("কার্টে যোগ হয়েছে");
+}
+
+function updateCart(){
+  document.getElementById("cartCount").textContent = cart.reduce((s,x) => s + x.qty, 0);
+  document.getElementById("cartItems").innerHTML = cart.length
+    ? cart.map((x,i) => `
+        <div class="cart-item">
+          <img src="${x.img}">
+          <div style="flex:1">
+            <b style="font-size:11px">${x.name}</b>
+            <p>Size: ${x.size} · Qty: ${x.qty}<br>${money(x.price * x.qty)}</p>
+            <button onclick="removeCart(${i})" style="border:0;background:none;color:#9b6a4d;font-size:10px;padding:0">Remove</button>
+          </div>
+        </div>`).join("")
+    : '<p class="sub" style="padding:20px 0">আপনার কার্ট এখনো খালি।</p>';
+  document.getElementById("cartTotal").textContent = money(cart.reduce((s,x) => s + x.price * x.qty, 0));
+  renderSuggestions();
+}
+
+/* CART SUGGESTIONS */
+function renderSuggestions(){
+  const cartIds = cart.map(x => x.id);
+  const suggestions = products.filter(p => !cartIds.includes(p.id)).slice(0, 6);
+  const el = document.getElementById("suggestScroll");
+  if(!el) return;
+  el.innerHTML = suggestions.map(p => `
+    <div class="suggest-card" onclick="openProduct(${p.id})">
+      <img src="${p.img}" alt="${p.name}">
+      <div class="suggest-info">
+        <div class="suggest-name">${p.name}</div>
+        <div class="suggest-price">${money(p.price)}</div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function removeCart(i){cart.splice(i,1); updateCart()}
+function toggleCart(v){document.getElementById("cartPanel").classList.toggle("open", v)}
+function checkout(){toast("Checkout ও পেমেন্ট চালু করতে Backend সংযোগ প্রয়োজন।");}
+
+let toastTimer;
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2300);
+}
+
+/* INIT */
+renderProducts();
+renderOffers();
+updateCart();
+</script>
+</body>
+</html>

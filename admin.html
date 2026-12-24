@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amaya Admin</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+  :root{--ink:#25231f;--muted:#77736c;--paper:#fffdfa;--line:#e9e3da;--gold:#a77b45;--dark:#24221f;--red:#c97b6b;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:var(--paper);color:var(--ink);}
+  button,input,select,textarea{font:inherit}
+  .login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#f7f4ef,#efeae1);}
+  .login-box{background:#fffdf9;padding:32px 26px;border-radius:14px;box-shadow:0 20px 60px #00000020;max-width:360px;width:100%;}
+  .login-box h1{font:26px Georgia,serif;margin:0 0 6px;text-align:center;}
+  .login-box p{font-size:12px;color:var(--muted);text-align:center;margin:0 0 22px;}
+  .login-box input{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:8px;font-size:13px;outline:none;margin-bottom:12px;}
+  .login-box input:focus{border-color:var(--gold);}
+  .login-box button{width:100%;padding:13px;background:var(--dark);color:#fff;border:0;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;}
+  .login-box button:hover{background:var(--gold);}
+  .err{color:#c0392b;font-size:12px;text-align:center;margin-top:10px;display:none;}
+  .admin{display:none;min-height:100vh;}
+  .admin.show{display:block;}
+  .topbar{background:#fff;border-bottom:1px solid var(--line);padding:14px 22px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;}
+  .topbar h2{font:22px Georgia,serif;margin:0;}
+  .topbar .right{display:flex;gap:10px;align-items:center;font-size:12px;}
+  .topbar button{padding:8px 14px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;font-size:12px;}
+  .topbar button:hover{background:var(--dark);color:#fff;border-color:var(--dark);}
+  .tabs{display:flex;gap:6px;padding:16px 22px 0;flex-wrap:wrap;}
+  .tabs button{padding:10px 16px;border:1px solid var(--line);background:#fff;border-radius:8px 8px 0 0;border-bottom:0;cursor:pointer;font-size:12px;font-weight:600;color:var(--muted);}
+  .tabs button.active{background:var(--dark);color:#fff;border-color:var(--dark);}
+  .tab-content{padding:20px 22px 40px;}
+  .pane{display:none;}
+  .pane.active{display:block;}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px;}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;}
+  .stat b{display:block;font:24px Georgia,serif;margin-bottom:4px;}
+  .stat span{font-size:11px;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:18px;}
+  .panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;}
+  .panel-head h3{font:19px Georgia,serif;margin:0;}
+  .btn{padding:9px 14px;border:0;border-radius:8px;background:var(--dark);color:#fff;font-size:12px;font-weight:600;cursor:pointer;}
+  .btn:hover{background:var(--gold);}
+  .btn.light{background:#fff;color:var(--ink);border:1px solid var(--line);}
+  .btn.light:hover{background:#f7f4ef;}
+  .btn.red{background:var(--red);}
+  .btn.red:hover{background:#b56757;}
+  table{width:100%;border-collapse:collapse;font-size:12px;}
+  th{text-align:left;padding:10px 8px;border-bottom:2px solid var(--line);color:var(--muted);font-size:11px;letter-spacing:.5px;text-transform:uppercase;}
+  td{padding:10px 8px;border-bottom:1px solid #f0ece4;vertical-align:middle;}
+  td img{width:42px;height:50px;object-fit:cover;border-radius:4px;background:#f4f1ec;}
+  .pill{display:inline-block;padding:4px 9px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.5px;}
+  .pill.new{background:#e8f4ec;color:#2e7d4f;}
+  .pill.confirmed{background:#e6efff;color:#2b5db5;}
+  .pill.shipped{background:#fff3d9;color:#a77008;}
+  .pill.delivered{background:#e5f6ee;color:#1e7c4c;}
+  .pill.cancelled{background:#fde6e4;color:#b03a2e;}
+  .pill.inactive{background:#f0ece4;color:#77736c;}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .form-grid .full{grid-column:1/-1;}
+  .form-grid label{display:block;font-size:11px;color:var(--muted);margin-bottom:4px;font-weight:600;}
+  .form-grid input,.form-grid select,.form-grid textarea{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:6px;font-size:12px;outline:none;background:#fff;}
+  .form-grid textarea{min-height:70px;resize:vertical;}
+  .form-grid input:focus,.form-grid textarea:focus,.form-grid select:focus{border-color:var(--gold);}
+  .form-actions{display:flex;gap:10px;margin-top:16px;}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#24221f;color:#fff;padding:11px 18px;border-radius:6px;font-size:12px;z-index:200;opacity:0;transition:opacity .3s;pointer-events:none;}
+  .toast.show{opacity:1;}
+  .modal{display:none;position:fixed;inset:0;background:#00000080;z-index:100;align-items:center;justify-content:center;padding:18px;}
+  .modal.show{display:flex;}
+  .modal-box{background:#fffdf9;max-width:560px;width:100%;border-radius:12px;padding:24px;position:relative;max-height:92vh;overflow:auto;}
+  .modal-box .close{position:absolute;right:12px;top:10px;border:0;background:#fff;border-radius:50%;width:30px;height:30px;font-size:16px;cursor:pointer;}
+  .loading{text-align:center;padding:30px;color:var(--muted);font-size:13px;}
+  @media(max-width:760px){
+    .stats{grid-template-columns:1fr 1fr;}
+    .form-grid{grid-template-columns:1fr;}
+    .topbar{padding:12px 14px;}
+    .tabs{padding:12px 14px 0;}
+    .tab-content{padding:14px 14px 30px;}
+    table{font-size:11px;}
+    th,td{padding:8px 6px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="login-wrap" id="loginView">
+  <div class="login-box">
+    <h1>Admin Login</h1>
+    <p>Amaya Fashion Hub — অ্যাডমিন প্যানেল</p>
+    <input type="text" id="adminUser" placeholder="Admin username" autocomplete="username" onkeydown="if(event.key==='Enter')doLogin()">
+    <input type="password" id="adminPass" placeholder="Admin password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+    <button onclick="doLogin()">Login</button>
+    <div class="err" id="loginErr"></div>
+  </div>
+</div>
+
+<div class="admin" id="adminView">
+  <div class="topbar">
+    <h2>Amaya Admin</h2>
+    <div class="right">
+      <span id="who"></span>
+      <button onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="active" data-tab="dashboard" onclick="switchTab('dashboard',this)">Dashboard</button>
+    <button data-tab="products" onclick="switchTab('products',this)">Products</button>
+    <button data-tab="orders" onclick="switchTab('orders',this)">Orders</button>
+    <button data-tab="users" onclick="switchTab('users',this)">Users</button>
+  </div>
+  <div class="tab-content">
+    <div class="pane active" id="pane-dashboard">
+      <div class="stats">
+        <div class="stat"><b id="statProducts">—</b><span>Total Products</span></div>
+        <div class="stat"><b id="statOrders">—</b><span>Total Orders</span></div>
+        <div class="stat"><b id="statNew">—</b><span>New Orders</span></div>
+        <div class="stat"><b id="statRevenue">—</b><span>Revenue (৳)</span></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>Recent Orders</h3></div>
+        <div id="recentOrders" class="loading">লোড হচ্ছে...</div>
+      </div>
+    </div>
+    <div class="pane" id="pane-products">
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Products</h3>
+          <button class="btn" onclick="openProductForm()"><i class="fa-solid fa-plus"></i> New Product</button>
+        </div>
+        <div id="productsTable" class="loading">লোড হচ্ছে...</div>
+      </div>
+    </div>
+    <div class="pane" id="pane-orders">
+      <div class="panel">
+        <div class="panel-head"><h3>Orders</h3><button class="btn light" onclick="loadOrders()">Refresh</button></div>
+        <div id="ordersTable" class="loading">লোড হচ্ছে...</div>
+      </div>
+    </div>
+    <div class="pane" id="pane-users">
+      <div class="panel">
+        <div class="panel-head"><h3>Users</h3><button class="btn light" onclick="loadUsers()">Refresh</button></div>
+        <div id="usersTable" class="loading">লোড হচ্ছে...</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="productModal" onclick="if(event.target===this)closeProductForm()">
+  <div class="modal-box">
+    <button class="close" onclick="closeProductForm()">×</button>
+    <h3 id="pfTitle" style="font:22px Georgia,serif;margin:0 0 16px;">New Product</h3>
+    <div class="form-grid">
+      <div><label>ID</label><input id="pfId" type="number" placeholder="যেমন: 9"></div>
+      <div><label>Category</label>
+        <select id="pfCat"><option>Women</option><option>Men</option><option>Shoes</option><option>Accessories</option></select>
+      </div>
+      <div class="full"><label>Name</label><input id="pfName" type="text"></div>
+      <div><label>Price (৳)</label><input id="pfPrice" type="number"></div>
+      <div><label>Old Price (৳)</label><input id="pfOld" type="number" placeholder="না থাকলে 0"></div>
+      <div><label>Tag</label><input id="pfTag" type="text" placeholder="NEW / SALE / POPULAR"></div>
+      <div><label>Active</label>
+        <select id="pfActive"><option value="true">Yes</option><option value="false">No</option></select>
+      </div>
+      <div class="full"><label>Image URLs (কমা দিয়ে)</label><textarea id="pfImgs" placeholder="https://...,https://..."></textarea></div>
+      <div class="full"><label>Description</label><textarea id="pfDesc"></textarea></div>
+    </div>
+    <div class="form-actions">
+      <button class="btn" onclick="saveProduct()"><i class="fa-solid fa-floppy-disk"></i> Save</button>
+      <button class="btn light" onclick="closeProductForm()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ কনফিগ ============ */
+const API_URL = "https://script.google.com/macros/s/AKfycbwFCUcegEtVbJnHWaR23tGxubghxDB4hGbuEfUP1ZkfsW0IbiqLDv1vKQunEoRlwiYKxw/exec";
+
+let adminUser = "";
+let adminPass = "";
+let productsCache = [], ordersCache = [], usersCache = [];
+
+function $(id){ return document.getElementById(id); }
+function toast(msg){
+  const t = $("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._t);
+  t._t = setTimeout(()=>t.classList.remove("show"), 2300);
+}
+function money(n){ return "৳" + Number(n||0).toLocaleString("en-BD"); }
+
+async function apiGet(action, extra={}){
+  const params = new URLSearchParams({ action, ...extra });
+  const res = await fetch(`${API_URL}?${params.toString()}`);
+  return res.json();
+}
+async function apiPost(body){
+  const res = await fetch(API_URL, {
+    method:"POST",
+    headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body: JSON.stringify(body)
+  });
+  return res.json();
+}
+function adminParams(extra={}){ return { user: adminUser, pass: adminPass, ...extra }; }
+function adminPost(body){ return apiPost({ ...body, user: adminUser, pass: adminPass }); }
+
+/* ============ Login ============ */
+function doLogin(){
+  const user = $("adminUser").value.trim();
+  const pass = $("adminPass").value.trim();
+  if(!user || !pass){ showLoginErr("ইউজারনেম ও পাসওয়ার্ড দিন"); return; }
+  $("loginErr").style.display = "none";
+  apiGet("admin_products", { user, pass })
+    .then(res => {
+      if(!res.ok){ showLoginErr("ভুল ইউজারনেম বা পাসওয়ার্ড"); return; }
+      adminUser = user;
+      adminPass = pass;
+      sessionStorage.setItem("amaya_admin_user", user);
+      sessionStorage.setItem("amaya_admin_pass", pass);
+      enterAdmin();
+    })
+    .catch(err => showLoginErr("সার্ভারে সংযোগ ব্যর্থ: " + err));
+}
+function showLoginErr(msg){ $("loginErr").textContent = msg; $("loginErr").style.display = "block"; }
+function logout(){
+  sessionStorage.removeItem("amaya_admin_user");
+  sessionStorage.removeItem("amaya_admin_pass");
+  adminUser = ""; adminPass = "";
+  $("adminView").classList.remove("show");
+  $("loginView").style.display = "grid";
+  $("adminUser").value = "";
+  $("adminPass").value = "";
+}
+function enterAdmin(){
+  $("loginView").style.display = "none";
+  $("adminView").classList.add("show");
+  $("who").textContent = "Logged in as " + adminUser;
+  loadDashboard(); loadProducts(); loadOrders(); loadUsers();
+}
+function switchTab(name, btn){
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("active", b === btn));
+  document.querySelectorAll(".pane").forEach(p => p.classList.toggle("active", p.id === "pane-"+name));
+}
+
+/* ============ Dashboard ============ */
+async function loadDashboard(){
+  try{
+    const [pRes, oRes] = await Promise.all([
+      apiGet("admin_products", adminParams()),
+      apiGet("admin_orders", adminParams())
+    ]);
+    const prods = pRes.ok ? pRes.products : [];
+    const ords = oRes.ok ? oRes.orders : [];
+    $("statProducts").textContent = prods.length;
+    $("statOrders").textContent = ords.length;
+    $("statNew").textContent = ords.filter(o => o.status === "New").length;
+    const rev = ords.filter(o => o.status !== "Cancelled").reduce((s,o)=>s + Number(o.subtotal||0), 0);
+    $("statRevenue").textContent = money(rev);
+
+    const recent = ords.slice(-5).reverse();
+    $("recentOrders").classList.remove("loading");
+    if(!recent.length){ $("recentOrders").innerHTML = '<p style="color:var(--muted);font-size:12px;">এখনো কোনো অর্ডার নেই।</p>'; return; }
+    $("recentOrders").innerHTML = `<table>
+      <thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead>
+      <tbody>${recent.map(o => `<tr>
+        <td>${o.orderId}</td>
+        <td>${o.name}<br><small style="color:var(--muted)">${o.phone}</small></td>
+        <td>${money(o.subtotal)}</td>
+        <td><span class="pill ${o.status.toLowerCase()}">${o.status}</span></td>
+      </tr>`).join("")}</tbody></table>`;
+  }catch(err){ $("recentOrders").textContent = "লোড ব্যর্থ: " + err; }
+}
+
+/* ============ Products ============ */
+async function loadProducts(){
+  try{
+    const res = await apiGet("admin_products", adminParams());
+    if(!res.ok){ toast("প্রোডাক্ট লোড ব্যর্থ"); return; }
+    productsCache = res.products;
+    renderProductsTable();
+  }catch(err){ $("productsTable").textContent = "লোড ব্যর্থ: " + err; }
+}
+function renderProductsTable(){
+  const wrap = $("productsTable");
+  wrap.classList.remove("loading");
+  if(!productsCache.length){
+    wrap.innerHTML = '<p style="color:var(--muted);font-size:12px;">কোনো প্রোডাক্ট নেই।</p>'; return;
+  }
+  wrap.innerHTML = `<table>
+    <thead><tr><th>Image</th><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Tag</th><th>Active</th><th></th></tr></thead>
+    <tbody>${productsCache.map(p => `<tr>
+      <td>${p.imgs ? `<img src="${p.imgs.split(',')[0].trim()}" alt="">` : "—"}</td>
+      <td>${p.id}</td>
+      <td>${p.name}</td>
+      <td>${p.cat}</td>
+      <td>${money(p.price)}${p.old ? `<br><small style="color:#aaa;text-decoration:line-through">${money(p.old)}</small>` : ""}</td>
+      <td>${p.tag || "—"}</td>
+      <td>${p.active ? '<span class="pill delivered">Active</span>' : '<span class="pill inactive">Inactive</span>'}</td>
+      <td style="white-space:nowrap">
+        <button class="btn light" style="padding:6px 10px;font-size:11px" onclick="openProductForm(${p.id})"><i class="fa-solid fa-pen"></i></button>
+        <button class="btn red" style="padding:6px 10px;font-size:11px" onclick="deleteProduct(${p.id})"><i class="fa-solid fa-trash"></i></button>
+      </td>
+    </tr>`).join("")}</tbody></table>`;
+}
+function openProductForm(id){
+  if(id){
+    const p = productsCache.find(x => x.id === id);
+    if(!p) return;
+    $("pfTitle").textContent = "Edit Product";
+    $("pfId").value = p.id; $("pfName").value = p.name; $("pfCat").value = p.cat;
+    $("pfPrice").value = p.price; $("pfOld").value = p.old; $("pfTag").value = p.tag || "";
+    $("pfActive").value = p.active ? "true" : "false";
+    $("pfImgs").value = p.imgs; $("pfDesc").value = p.desc || "";
+  }else{
+    const nextId = productsCache.length ? Math.max(...productsCache.map(p=>p.id)) + 1 : 1;
+    $("pfTitle").textContent = "New Product";
+    $("pfId").value = nextId;
+    $("pfName").value = ""; $("pfCat").value = "Women";
+    $("pfPrice").value = ""; $("pfOld").value = ""; $("pfTag").value = "";
+    $("pfActive").value = "true"; $("pfImgs").value = ""; $("pfDesc").value = "";
+  }
+  $("productModal").classList.add("show");
+}
+function closeProductForm(){ $("productModal").classList.remove("show"); }
+async function saveProduct(){
+  const product = {
+    id: Number($("pfId").value),
+    name: $("pfName").value.trim(),
+    cat: $("pfCat").value,
+    price: Number($("pfPrice").value),
+    old: Number($("pfOld").value || 0),
+    tag: $("pfTag").value.trim(),
+    imgs: $("pfImgs").value.trim(),
+    desc: $("pfDesc").value.trim(),
+    active: $("pfActive").value === "true"
+  };
+  if(!product.id || !product.name || !product.price){ toast("ID, Name, Price দিতে হবে"); return; }
+  const res = await adminPost({ action:"save_product", product });
+  if(res.ok){ toast("সেভ হয়েছে"); closeProductForm(); loadProducts(); }
+  else toast("সেভ ব্যর্থ: " + (res.error||""));
+}
+async function deleteProduct(id){
+  if(!confirm("এই প্রোডাক্ট ডিলিট করবেন?")) return;
+  const res = await adminPost({ action:"delete_product", id });
+  if(res.ok){ toast("ডিলিট হয়েছে"); loadProducts(); }
+  else toast("ডিলিট ব্যর্থ");
+}
+
+/* ============ Orders ============ */
+async function loadOrders(){
+  try{
+    const res = await apiGet("admin_orders", adminParams());
+    if(!res.ok){ toast("অর্ডার লোড ব্যর্থ"); return; }
+    ordersCache = res.orders.reverse();
+    renderOrdersTable();
+  }catch(err){ $("ordersTable").textContent = "লোড ব্যর্থ: " + err; }
+}
+function renderOrdersTable(){
+  const wrap = $("ordersTable");
+  wrap.classList.remove("loading");
+  if(!ordersCache.length){
+    wrap.innerHTML = '<p style="color:var(--muted);font-size:12px;">এখনো কোনো অর্ডার নেই।</p>'; return;
+  }
+  wrap.innerHTML = `<table>
+    <thead><tr><th>Order ID</th><th>Date</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th></tr></thead>
+    <tbody>${ordersCache.map(o => {
+      let itemsHtml = "";
+      try{
+        const arr = JSON.parse(o.items || "[]");
+        itemsHtml = arr.map(i => `${i.name} × ${i.qty} (${i.size})`).join("<br>");
+      }catch{ itemsHtml = o.items; }
+      return `<tr>
+        <td><b>${o.orderId}</b></td>
+        <td>${o.date ? new Date(o.date).toLocaleString("bn-BD") : "—"}</td>
+        <td>${o.name}<br><small style="color:var(--muted)">${o.phone}</small><br><small style="color:var(--muted)">${o.address||""}</small></td>
+        <td style="font-size:11px">${itemsHtml}</td>
+        <td><b>${money(o.subtotal)}</b></td>
+        <td>
+          <select onchange="updateOrderStatus('${o.orderId}', this.value)" style="padding:6px 8px;border:1px solid var(--line);border-radius:6px;font-size:11px;">
+            ${["New","Confirmed","Shipped","Delivered","Cancelled"].map(s =>
+              `<option ${o.status===s?"selected":""}>${s}</option>`).join("")}
+          </select>
+        </td>
+      </tr>`;
+    }).join("")}</tbody></table>`;
+}
+async function updateOrderStatus(orderId, status){
+  const res = await adminPost({ action:"update_order_status", orderId, status });
+  if(res.ok){ toast("স্ট্যাটাস আপডেট হয়েছে"); loadDashboard(); }
+  else toast("আপডেট ব্যর্থ");
+}
+
+/* ============ Users ============ */
+async function loadUsers(){
+  try{
+    const res = await apiGet("admin_users", adminParams());
+    if(!res.ok){ toast("ইউজার লোড ব্যর্থ"); return; }
+    usersCache = res.users;
+    renderUsersTable();
+  }catch(err){ $("usersTable").textContent = "লোড ব্যর্থ: " + err; }
+}
+function renderUsersTable(){
+  const wrap = $("usersTable");
+  wrap.classList.remove("loading");
+  if(!usersCache.length){
+    wrap.innerHTML = '<p style="color:var(--muted);font-size:12px;">কোনো ইউজার নেই।</p>'; return;
+  }
+  wrap.innerHTML = `<table>
+    <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Method</th><th>Joined</th></tr></thead>
+    <tbody>${usersCache.map(u => `<tr>
+      <td>${u.name}</td>
+      <td>${u.email || "—"}</td>
+      <td>${u.phone || "—"}</td>
+      <td>${u.method}</td>
+      <td>${u.joined ? new Date(u.joined).toLocaleDateString("bn-BD") : "—"}</td>
+    </tr>`).join("")}</tbody></table>`;
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  const u = sessionStorage.getItem("amaya_admin_user");
+  const p = sessionStorage.getItem("amaya_admin_pass");
+  if(u && p){ adminUser = u; adminPass = p; enterAdmin(); }
+});
+</script>
+</body>
+</html>

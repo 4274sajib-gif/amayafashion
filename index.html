@@ -1552,27 +1552,33 @@ function markAuthError(id){
   const err=f.querySelector(".err"); if(err) err.style.display="block";
   const inp=f.querySelector("input"); if(inp) inp.style.borderColor="#c0392b";
 }
-function submitAuth(){
+async function submitAuth(){
   clearAuthErrors();
-  const name=document.getElementById("inName").value.trim();
-  const email=document.getElementById("inEmail").value.trim().toLowerCase();
-  const phone=document.getElementById("inPhone").value.trim();
-  const pass=document.getElementById("inPass").value;
-  let ok=true;
-  if(authMode==="signup" && name.length<2){markAuthError("inName");ok=false;}
+  const name  = document.getElementById("inName").value.trim();
+  const email = document.getElementById("inEmail").value.trim().toLowerCase();
+  const phone = document.getElementById("inPhone").value.trim();
+  const pass  = document.getElementById("inPass").value;
+
+  let ok = true;
+  if(authMode==="signup" && name.length<2){ markAuthError("inName"); ok=false; }
   if(authMethod==="email"){
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){markAuthError("inEmail");ok=false;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ markAuthError("inEmail"); ok=false; }
   }else{
-    if(!/^01\d{9}$/.test(phone)){markAuthError("inPhone");ok=false;}
+    if(!/^01\d{9}$/.test(phone)){ markAuthError("inPhone"); ok=false; }
   }
-  if(pass.length<4){markAuthError("inPass");ok=false;}
+  if(pass.length<4){ markAuthError("inPass"); ok=false; }
   if(!ok) return;
+
   const key = authMethod==="email" ? "e:"+email : "p:"+phone;
-  const users=loadUsers();
+  const users = loadUsers();
+
+  /* ========== SIGN UP ========== */
   if(authMode==="signup"){
-    if(users[key]){markAuthError(authMethod==="email"?"inEmail":"inPhone");return;}
+    if(users[key]){ markAuthError(authMethod==="email"?"inEmail":"inPhone"); return; }
     users[key]={name,email:authMethod==="email"?email:"",phone:authMethod==="phone"?phone:"",pass,method:authMethod,joined:new Date().toISOString()};
-    saveUsers(users); setSession({key});
+    saveUsers(users);
+    setSession({key});
+
     fetch(API_URL, {
       method:"POST",
       headers:{"Content-Type":"text/plain;charset=utf-8"},
@@ -1581,16 +1587,50 @@ function submitAuth(){
         key, name,
         email: authMethod==="email" ? email : "",
         phone: authMethod==="phone" ? phone : "",
-        method: authMethod
+        method: authMethod,
+        pass
       })
     }).catch(()=>{});
+
     closeAuth(); refreshAccountUI();
     toast("অ্যাকাউন্ট তৈরি হয়েছে — স্বাগতম, "+name);
-  }else{
-    const u=users[key];
-    if(!u||u.pass!==pass){markAuthError("inPass");return;}
-    setSession({key}); closeAuth(); refreshAccountUI();
-    toast("লগইন সফল — স্বাগতম, "+u.name);
+    return;
+  }
+
+  /* ========== SIGN IN ========== */
+  try{
+    const res = await fetch(API_URL, {
+      method:"POST",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body: JSON.stringify({ action:"login", key, pass })
+    });
+    const data = await res.json();
+    if(data.ok && data.user){
+      users[key] = {
+        name:   data.user.name,
+        email:  data.user.email,
+        phone:  data.user.phone,
+        method: data.user.method,
+        joined: data.user.joined,
+        pass
+      };
+      saveUsers(users);
+      setSession({ key });
+      closeAuth(); refreshAccountUI();
+      toast("লগইন সফল — স্বাগতম, " + data.user.name);
+      return;
+    }
+    markAuthError("inPass");
+    return;
+  }catch(err){
+    const u = users[key];
+    if(u && u.pass === pass){
+      setSession({ key });
+      closeAuth(); refreshAccountUI();
+      toast("লগইন সফল (অফলাইন) — স্বাগতম, " + u.name);
+    }else{
+      markAuthError("inPass");
+    }
   }
 }
 function oauthDemo(provider){

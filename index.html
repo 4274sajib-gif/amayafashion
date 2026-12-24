@@ -7,11 +7,7 @@
 <title>Amaya Fashion Hub | Your Style, Your Fashion</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <style>
-:root{
-  --ink:#25231f; --muted:#77736c; --cream:#f7f4ef; --paper:#fffdfa;
-  --line:#e9e3da; --gold:#a77b45; --dark:#24221f;
-  --soft-red:#c97b6b; --soft-red-dark:#b56757;
-}
+:root{--ink:#25231f;--muted:#77736c;--cream:#f7f4ef;--paper:#fffdfa;--line:#e9e3da;--gold:#a77b45;--dark:#24221f;--soft-red:#c97b6b;--soft-red-dark:#b56757;}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,"Noto Sans Bengali",sans-serif;}
@@ -20,11 +16,7 @@ button{cursor:pointer}
 .header{position:sticky;top:0;z-index:20;background:#fffdfaf2;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
 .nav{max-width:1200px;margin:auto;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;}
 .nav-left{display:flex;align-items:center;gap:14px;}
-.hamburger{
-  width:38px;height:38px;border-radius:8px;
-  border:1px solid var(--line);background:#fff;color:var(--ink);
-  display:grid;place-items:center;cursor:pointer;transition:all .2s;padding:0;
-}
+.hamburger{width:38px;height:38px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:all .2s;padding:0;}
 .hamburger:hover{background:var(--dark);color:#fff;border-color:var(--dark);}
 .hamburger i{font-size:15px;}
 .brand{font-family:Georgia,serif;font-size:22px;letter-spacing:.4px;font-weight:bold;cursor:pointer;}
@@ -35,104 +27,37 @@ button{cursor:pointer}
 .iconbtn{border:1px solid var(--line);background:white;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:14px;position:relative;}
 .count{position:absolute;right:-4px;top:-5px;background:var(--gold);color:white;border-radius:50%;font-size:9px;min-width:16px;height:16px;display:grid;place-items:center;}
 .count.hide{display:none;}
-
-/* ============ সাইড মেনু ============ */
-.side-menu{
-  position:fixed;top:0;left:0;bottom:0;
-  width:min(300px, 85%);
-  background:#fffdf9;
-  box-shadow:4px 0 30px #00000020;
-  transform:translateX(-100%);
-  transition:transform .35s cubic-bezier(.4,0,.2,1);
-  z-index:200;display:flex;flex-direction:column;overflow-y:auto;
-}
+.side-menu{position:fixed;top:0;left:0;bottom:0;width:min(300px,85%);background:#fffdf9;box-shadow:4px 0 30px #00000020;transform:translateX(-100%);transition:transform .35s cubic-bezier(.4,0,.2,1);z-index:200;display:flex;flex-direction:column;overflow-y:auto;}
 .side-menu.open{transform:translateX(0);}
-.side-menu-head{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:18px 20px;border-bottom:1px solid var(--line);
-}
+.side-menu-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line);}
 .side-menu-head .brand{font-size:19px;}
-.side-close{
-  width:34px;height:34px;border-radius:50%;
-  border:1px solid var(--line);background:#fff;color:var(--ink);
-  font-size:18px;display:grid;place-items:center;cursor:pointer;transition:all .2s;
-}
+.side-close{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:18px;display:grid;place-items:center;cursor:pointer;transition:all .2s;}
 .side-close:hover{background:var(--dark);color:#fff;border-color:var(--dark);}
 .side-links{flex:1;padding:16px 0;}
-.side-links a{
-  display:flex;align-items:center;gap:14px;
-  padding:14px 22px;color:var(--ink);text-decoration:none;
-  font-size:13px;letter-spacing:.5px;
-  border-left:3px solid transparent;transition:all .2s;
-}
+.side-links a{display:flex;align-items:center;gap:14px;padding:14px 22px;color:var(--ink);text-decoration:none;font-size:13px;letter-spacing:.5px;border-left:3px solid transparent;transition:all .2s;}
 .side-links a:hover{background:#f7f4ef;border-left-color:var(--gold);padding-left:26px;}
 .side-links a i{width:20px;font-size:14px;color:var(--gold);text-align:center;}
-.side-menu-foot{
-  padding:18px 22px;border-top:1px solid var(--line);
-  font-size:11px;color:var(--muted);line-height:1.8;
-}
+.side-profile{display:none;padding:16px 22px;border-bottom:1px solid var(--line);align-items:center;gap:12px;}
+.side-profile.show{display:flex;}
+.side-profile .avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#a77b45,#c9a06a);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:bold;text-transform:uppercase;flex-shrink:0;}
+.side-profile .meta{min-width:0;}
+.side-profile .meta b{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.side-profile .meta span{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;}
+.side-menu-foot{padding:18px 22px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.8;}
 .side-menu-foot .social{display:flex;gap:10px;margin-top:12px;}
-.side-menu-foot .social a{
-  width:32px;height:32px;border-radius:50%;
-  background:#f7f4ef;color:var(--ink);
-  display:grid;place-items:center;font-size:13px;text-decoration:none;transition:all .2s;
-}
+.side-menu-foot .social a{width:32px;height:32px;border-radius:50%;background:#f7f4ef;color:var(--ink);display:grid;place-items:center;font-size:13px;text-decoration:none;transition:all .2s;}
 .side-menu-foot .social a:hover{background:var(--gold);color:#fff;}
-.overlay{
-  position:fixed;inset:0;background:#00000070;
-  opacity:0;visibility:hidden;transition:opacity .35s, visibility .35s;
-  z-index:150;backdrop-filter:blur(2px);
-}
+.overlay{position:fixed;inset:0;background:#00000070;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;z-index:150;backdrop-filter:blur(2px);}
 .overlay.show{opacity:1;visibility:visible;}
-
-/* ============ হোয়াটসঅ্যাপ বাটন ============ */
-.whatsapp-btn{
-  position:fixed;bottom:22px;right:22px;
-  width:54px;height:54px;border-radius:50%;
-  background:#25d366;color:#fff;
-  display:grid;place-items:center;font-size:26px;
-  cursor:pointer;
-  box-shadow:0 3px 12px #25d36660, 0 2px 6px #0000001a;
-  transition:transform .2s, box-shadow .2s;
-  z-index:900;border:0;
-  animation:whatsappPulse 2.5s ease-in-out infinite;
-}
-.whatsapp-btn:hover{
-  transform:scale(1.06);
-  box-shadow:0 5px 16px #25d36680, 0 2px 6px #0000001a;
-}
-@keyframes whatsappPulse{
-  0%,100%{transform:scale(1);}
-  50%{transform:scale(1.03);}
-}
-.whatsapp-btn::before{
-  content:"";position:absolute;inset:-2px;border-radius:50%;
-  border:1.5px solid #25d366;
-  animation:whatsappRing 2.5s ease-out infinite;
-  pointer-events:none;opacity:.6;
-}
-@keyframes whatsappRing{
-  0%{transform:scale(1);opacity:.6;}
-  100%{transform:scale(1.35);opacity:0;}
-}
-
-/* ============ ফেভারিট স্পার্কল ইফেক্ট ============ */
-.fav-sparkle{
-  position:fixed;width:6px;height:6px;border-radius:50%;
-  pointer-events:none;z-index:9999;
-  animation:sparkleBurst .9s ease-out forwards;
-}
-@keyframes sparkleBurst{
-  0%{opacity:1;transform:translate(0,0) scale(1);}
-  50%{opacity:1;transform:translate(var(--tx),var(--ty)) scale(1.2);}
-  100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(0.3);}
-}
+.whatsapp-btn{position:fixed;bottom:22px;right:22px;width:54px;height:54px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-size:26px;cursor:pointer;box-shadow:0 3px 12px #25d36660,0 2px 6px #0000001a;transition:transform .2s,box-shadow .2s;z-index:900;border:0;animation:whatsappPulse 2.5s ease-in-out infinite;}
+.whatsapp-btn:hover{transform:scale(1.06);box-shadow:0 5px 16px #25d36680,0 2px 6px #0000001a;}
+@keyframes whatsappPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.03);}}
+.whatsapp-btn::before{content:"";position:absolute;inset:-2px;border-radius:50%;border:1.5px solid #25d366;animation:whatsappRing 2.5s ease-out infinite;pointer-events:none;opacity:.6;}
+@keyframes whatsappRing{0%{transform:scale(1);opacity:.6;}100%{transform:scale(1.35);opacity:0;}}
+.fav-sparkle{position:fixed;width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:9999;animation:sparkleBurst .9s ease-out forwards;}
+@keyframes sparkleBurst{0%{opacity:1;transform:translate(0,0) scale(1);}50%{opacity:1;transform:translate(var(--tx),var(--ty)) scale(1.2);}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(0.3);}}
 .icon-circle.pop,.iconbtn.pop{animation:favPop .6s cubic-bezier(.34,1.56,.64,1);}
-@keyframes favPop{
-  0%{transform:scale(1);}30%{transform:scale(1.4);}
-  50%{transform:scale(0.85);}70%{transform:scale(1.12);}100%{transform:scale(1);}
-}
-
+@keyframes favPop{0%{transform:scale(1);}30%{transform:scale(1.4);}50%{transform:scale(0.85);}70%{transform:scale(1.12);}100%{transform:scale(1);}}
 .search-wrap{display:flex;align-items:center;position:relative;}
 .search-icon-btn{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:white;color:var(--ink);font-size:13px;display:grid;place-items:center;cursor:pointer;transition:all .25s;z-index:2;}
 .search-icon-btn:hover{background:var(--dark);color:#fff;border-color:var(--dark)}
@@ -142,73 +67,43 @@ button{cursor:pointer}
 .search-input-wrap input:focus{border-color:var(--gold)}
 .search-input-wrap .search-clear{position:absolute;right:38px;border:0;background:none;color:var(--muted);font-size:14px;cursor:pointer;padding:0;display:none;}
 .search-input-wrap.open .search-clear{display:block}
-
 .signin-btn{border:1px solid var(--line);background:white;color:var(--ink);padding:7px 12px;font-size:10px;letter-spacing:.5px;border-radius:20px;display:flex;align-items:center;gap:5px;}
 .signin-btn:hover{background:var(--dark);color:white;border-color:var(--dark);}
 .signin-btn i{font-size:11px;}
-
-.signin-modal{display:none;position:fixed;inset:0;background:#171512b8;z-index:95;align-items:center;justify-content:center;padding:18px;}
-.signin-modal.show{display:flex}
-.signin-box{background:#fffdf9;max-width:380px;width:100%;border-radius:12px;padding:28px 24px;position:relative;animation:slideUp .3s ease-out;}
-.signin-box .close{position:absolute;right:12px;top:10px;border:0;background:white;border-radius:50%;width:32px;height:32px;font-size:18px;}
-.signin-box h3{font:24px Georgia,serif;margin:0 0 6px;}
-.signin-box p.sub{margin-bottom:20px;}
-.signin-box label{display:block;font-size:10px;letter-spacing:1px;color:var(--muted);margin-bottom:6px;margin-top:14px;}
-.signin-box input{width:100%;padding:11px 12px;border:1px solid var(--line);background:white;font-size:12px;outline:none;border-radius:2px;}
-.signin-box input:focus{border-color:var(--gold);}
-.signin-btn-full{width:100%;padding:13px;background:var(--dark);color:white;border:0;font-size:11px;letter-spacing:1px;border-radius:2px;margin-top:18px;}
-.signin-btn-full:hover{background:var(--soft-red);}
-
-/* ============ ব্যানার স্লাইডার ============ */
 .hero{max-width:1200px;margin:20px auto 0;padding:0 5%}
-.banner-wrap{
-  max-width:633px;margin:0 auto;
-  position:relative;height:200px;border-radius:10px;
-  overflow:hidden;box-shadow:0 10px 24px #30231626;
-}
-.banner-slide{
-  position:absolute;inset:0;width:100%;height:100%;
-  display:flex;align-items:center;padding:0 20px;
-  color:#fff;box-sizing:border-box;
-  background-size: cover, cover;
-  background-position: center, center;
-  background-repeat: no-repeat, no-repeat;
-  opacity:0;transform:translateX(30px);
-  transition:opacity .6s ease, transform .6s ease;
-  pointer-events:none;
-}
+.banner-wrap{max-width:633px;margin:0 auto;position:relative;height:200px;border-radius:10px;overflow:hidden;box-shadow:0 10px 24px #30231626;}
+.banner-slide{position:absolute;inset:0;width:100%;height:100%;display:flex;align-items:center;padding:0 20px;color:#fff;box-sizing:border-box;background-size:cover,cover;background-position:center,center;background-repeat:no-repeat,no-repeat;opacity:0;transform:translateX(30px);transition:opacity .6s ease,transform .6s ease;pointer-events:none;}
 .banner-slide.active{opacity:1;transform:translateX(0);pointer-events:auto;}
-.banner-slide.s1{background-image:linear-gradient(110deg, rgba(20,18,15,.92) 0%, rgba(20,18,15,.65) 55%, rgba(20,18,15,.25) 100%),url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=85');}
-.banner-slide.s2{background-image:linear-gradient(110deg, rgba(20,18,15,.92) 0%, rgba(20,18,15,.65) 55%, rgba(20,18,15,.25) 100%),url('https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=1000&q=85');}
-.banner-slide.s3{background-image:linear-gradient(110deg, rgba(20,18,15,.92) 0%, rgba(20,18,15,.65) 55%, rgba(20,18,15,.25) 100%),url('https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=1000&q=85');}
-.banner-slide.s4{background-image:linear-gradient(110deg, rgba(20,18,15,.92) 0%, rgba(20,18,15,.65) 55%, rgba(20,18,15,.25) 100%),url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=85');}
-.banner-slide::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%, #ffffff10 0, transparent 40%),radial-gradient(circle at 15% 85%, #ffffff0d 0, transparent 35%);pointer-events:none;z-index:1;}
+.banner-slide.s1{background-image:linear-gradient(110deg,rgba(20,18,15,.92) 0%,rgba(20,18,15,.65) 55%,rgba(20,18,15,.25) 100%),url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=85');}
+.banner-slide.s2{background-image:linear-gradient(110deg,rgba(20,18,15,.92) 0%,rgba(20,18,15,.65) 55%,rgba(20,18,15,.25) 100%),url('https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=1000&q=85');}
+.banner-slide.s3{background-image:linear-gradient(110deg,rgba(20,18,15,.92) 0%,rgba(20,18,15,.65) 55%,rgba(20,18,15,.25) 100%),url('https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=1000&q=85');}
+.banner-slide.s4{background-image:linear-gradient(110deg,rgba(20,18,15,.92) 0%,rgba(20,18,15,.65) 55%,rgba(20,18,15,.25) 100%),url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=85');}
+.banner-slide::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,#ffffff10 0,transparent 40%),radial-gradient(circle at 15% 85%,#ffffff0d 0,transparent 35%);pointer-events:none;z-index:1;}
 .banner-content{max-width:320px;position:relative;z-index:2;}
 .banner-eyebrow{display:inline-block;font-size:7px;letter-spacing:2px;text-transform:uppercase;color:#e7c18f;padding:3px 8px;border:1px solid #e7c18f60;border-radius:30px;margin-bottom:8px;backdrop-filter:blur(6px);}
 .banner-slide h1{font:clamp(20px,4vw,28px)/1.1 Georgia,serif;margin:0 0 6px;letter-spacing:-.2px;}
 .banner-slide h1 em{font-style:normal;color:#e7c18f;}
 .banner-slide p{font-size:10px;line-height:1.55;color:#f1ece5;max-width:280px;margin:0 0 12px;}
 .banner-actions{display:flex;gap:6px;flex-wrap:wrap;}
-.banner-btn{padding:7px 12px;font-size:8px;letter-spacing:.8px;border-radius:3px;cursor:pointer;border:0;transition:transform .2s, background .2s;}
+.banner-btn{padding:7px 12px;font-size:8px;letter-spacing:.8px;border-radius:3px;cursor:pointer;border:0;transition:transform .2s,background .2s;}
 .banner-btn.primary{background:#e2c29a;color:#2b241d;font-weight:bold;}
 .banner-btn.primary:hover{background:#fff;transform:translateY(-2px);}
 .banner-btn.ghost{background:transparent;color:#fff;border:1px solid #ffffff60;}
 .banner-btn.ghost:hover{background:#ffffff15;transform:translateY(-2px);}
-.banner-badge{position:absolute;right:14px;top:50%;transform:translateY(-50%) rotate(8deg);width:68px;height:68px;border-radius:50%;border:1px solid #e4c59b;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f0d4ad;box-shadow:inset 0 0 0 3px #ffffff0a, inset 0 0 0 4px #e4c59b55;z-index:2;text-align:center;line-height:1;}
+.banner-badge{position:absolute;right:14px;top:50%;transform:translateY(-50%) rotate(8deg);width:68px;height:68px;border-radius:50%;border:1px solid #e4c59b;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f0d4ad;box-shadow:inset 0 0 0 3px #ffffff0a,inset 0 0 0 4px #e4c59b55;z-index:2;text-align:center;line-height:1;}
 .banner-badge span{font-size:5px;letter-spacing:1.5px;margin-bottom:1px;}
 .banner-badge b{font:16px Georgia,serif;}
 .banner-badge small{font-size:4px;letter-spacing:.8px;margin-top:1px;}
 .banner-dots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:5px;z-index:5;}
 .banner-dot{width:6px;height:6px;border-radius:50%;background:#ffffff50;border:0;cursor:pointer;transition:all .25s;padding:0;}
 .banner-dot.active{background:#e2c29a;width:18px;border-radius:4px;}
-
 .section{max-width:1200px;margin:76px auto;padding:0 5%}
 .section-head{text-align:center;margin-bottom:30px}
 .kicker{font-size:9px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;}
 .section h2{font:34px Georgia,serif;margin:10px 0}
 .sub{font-size:12px;color:var(--muted);line-height:1.6}
 .categories{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
-.cat{height:200px;position:relative;overflow:hidden;background:#eee;cursor:pointer;border-radius:6px;box-shadow:0 4px 16px #0000000d;transition:transform .3s, box-shadow .3s;}
+.cat{height:200px;position:relative;overflow:hidden;background:#eee;cursor:pointer;border-radius:6px;box-shadow:0 4px 16px #0000000d;transition:transform .3s,box-shadow .3s;}
 .cat:hover{transform:translateY(-4px);box-shadow:0 12px 28px #00000018;}
 .cat img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
 .cat:hover img{transform:scale(1.08)}
@@ -271,7 +166,7 @@ button{cursor:pointer}
 .pdp-actions-float .icon-circle.cart.in-cart{background:var(--soft-red);color:#fff}
 .pdp-actions-float .icon-circle.cart.in-cart:hover{background:var(--soft-red-dark);color:#fff}
 .pdp-thumbs{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;scrollbar-color:#c9b69e transparent;}
-.pdp-thumb{flex:0 0 78px;height:78px;background:#f4f1ec;border:2px solid transparent;border-radius:5px;overflow:hidden;cursor:pointer;padding:0;transition:border-color .2s, transform .2s;}
+.pdp-thumb{flex:0 0 78px;height:78px;background:#f4f1ec;border:2px solid transparent;border-radius:5px;overflow:hidden;cursor:pointer;padding:0;transition:border-color .2s,transform .2s;}
 .pdp-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .pdp-thumb:hover{transform:translateY(-2px)}
 .pdp-thumb.active{border-color:var(--gold)}
@@ -302,7 +197,7 @@ button{cursor:pointer}
 .pdp-slider-wrap h3{font:22px Georgia,serif;margin:0 0 4px;}
 .pdp-slider-wrap .sub{margin-bottom:18px}
 .pdp-slider{display:flex;gap:14px;overflow-x:auto;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:#c9b69e transparent;}
-.pdp-slide-card{flex:0 0 160px;cursor:pointer;background:#f5f1eb;border:1px solid #eee7dc;border-radius:8px;overflow:hidden;transition:transform .2s, box-shadow .2s;}
+.pdp-slide-card{flex:0 0 160px;cursor:pointer;background:#f5f1eb;border:1px solid #eee7dc;border-radius:8px;overflow:hidden;transition:transform .2s,box-shadow .2s;}
 .pdp-slide-card:hover{transform:translateY(-4px);box-shadow:0 10px 22px #30231618}
 .pdp-slide-card img{width:100%;height:150px;object-fit:cover;display:block}
 .pdp-slide-info{padding:9px 10px}
@@ -393,7 +288,7 @@ button{cursor:pointer}
 .cart-suggest{border-top:1px solid var(--line);padding-top:16px;margin-top:8px;}
 .cart-suggest h4{font:14px Georgia,serif;margin:0 0 12px;color:var(--muted);letter-spacing:.5px;}
 .suggest-scroll{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin;scrollbar-color:#c9b69e transparent;}
-.suggest-card{flex:0 0 110px;cursor:pointer;background:#f5f1eb;border:1px solid #eee7dc;border-radius:6px;overflow:hidden;transition:transform .2s, box-shadow .2s;}
+.suggest-card{flex:0 0 110px;cursor:pointer;background:#f5f1eb;border:1px solid #eee7dc;border-radius:6px;overflow:hidden;transition:transform .2s,box-shadow .2s;}
 .suggest-card:hover{transform:translateY(-3px);box-shadow:0 8px 18px #30231618}
 .suggest-card img{width:100%;height:90px;object-fit:cover;display:block}
 .suggest-info{padding:8px}
@@ -407,42 +302,56 @@ button{cursor:pointer}
 .fav-item p{font-size:11px;line-height:1.6}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#292722;color:white;padding:12px 18px;font-size:11px;z-index:100;display:none;border-radius:4px;}
 .toast.show{display:block}
-
-/* কার্ট টোস্ট — চিকন + 3D + লাফানো + লাল */
-.cart-toast{
-  position:fixed;top:50%;right:0;
-  background:linear-gradient(145deg, #ffffff 0%, #fff8f6 100%);
-  color:#25231f;border:1px solid #e9e3da;border-right:0;
-  border-radius:8px 0 0 8px;padding:7px 11px;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
-  box-shadow:-2px 2px 8px #0000000d,-6px 6px 20px #00000020,-10px 10px 32px #00000015,inset 0 1px 0 #ffffff,inset 0 -1px 0 #00000010;
-  transform:translateX(140px) translateY(-50%) perspective(300px) rotateY(-14deg);
-  opacity:0;transition:transform .5s cubic-bezier(.34,1.56,.64,1), opacity .4s;
-  z-index:1000;cursor:pointer;pointer-events:none;
-}
-.cart-toast.show{
-  transform:translateX(0) translateY(-50%) perspective(300px) rotateY(-14deg);
-  opacity:1;pointer-events:auto;
-  animation:toastBounce 1.4s ease-in-out infinite;
-}
-@keyframes toastBounce{
-  0%,100%{transform:translateX(0) translateY(-50%) perspective(300px) rotateY(-14deg);}
-  25%{transform:translateX(-5px) translateY(-50%) perspective(300px) rotateY(-14deg) scale(1.05);}
-  50%{transform:translateX(0) translateY(-50%) perspective(300px) rotateY(-14deg);}
-  75%{transform:translateX(-5px) translateY(-50%) perspective(300px) rotateY(-14deg) scale(1.05);}
-}
-.cart-toast::before{content:"";position:absolute;inset:0;border-radius:8px 0 0 8px;background:linear-gradient(135deg, #ffffff80 0%, transparent 45%, #00000010 100%);pointer-events:none;z-index:1;}
-.cart-toast::after{content:"";position:absolute;bottom:-6px;left:2px;right:2px;height:10px;background:radial-gradient(ellipse at center, #00000025 0%, transparent 70%);filter:blur(5px);z-index:-1;}
+.cart-toast{position:fixed;top:50%;right:0;will-change:transform;contain:layout paint;background:linear-gradient(145deg,#ffffff 0%,#fff8f6 100%);color:#25231f;border:1px solid #e9e3da;border-right:0;border-radius:8px 0 0 8px;padding:7px 11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:-2px 2px 8px #0000000d,-6px 6px 20px #00000020,-10px 10px 32px #00000015,inset 0 1px 0 #ffffff,inset 0 -1px 0 #00000010;transform:translate3d(140px,-50%,0) perspective(300px) rotateY(-14deg);opacity:0;transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .4s;z-index:1000;cursor:pointer;pointer-events:none;}
+.cart-toast.show{transform:translate3d(0,-50%,0) perspective(300px) rotateY(-14deg);opacity:1;pointer-events:auto;animation:toastBounce 1.4s ease-in-out infinite;}
+@keyframes toastBounce{0%,100%{transform:translate3d(0,-50%,0) perspective(300px) rotateY(-14deg);}25%{transform:translate3d(-5px,-50%,0) perspective(300px) rotateY(-14deg) scale(1.05);}50%{transform:translate3d(0,-50%,0) perspective(300px) rotateY(-14deg);}75%{transform:translate3d(-5px,-50%,0) perspective(300px) rotateY(-14deg) scale(1.05);}}
+.cart-toast::before{content:"";position:absolute;inset:0;border-radius:8px 0 0 8px;background:linear-gradient(135deg,#ffffff80 0%,transparent 45%,#00000010 100%);pointer-events:none;z-index:1;}
+.cart-toast::after{content:"";position:absolute;bottom:-6px;left:2px;right:2px;height:10px;background:radial-gradient(ellipse at center,#00000025 0%,transparent 70%);filter:blur(5px);z-index:-1;}
 .cart-toast-icon-wrap{position:relative;width:38px;height:26px;display:flex;align-items:center;justify-content:center;z-index:2;}
 .cart-toast-icon{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#d94d4d 0%,#e85d5d 100%);color:#fff;display:grid;place-items:center;font-size:12px;box-shadow:0 2px 6px #d94d4d55,0 4px 12px #d94d4d35,inset 0 1px 2px #ffffff70,inset 0 -2px 4px #00000020;}
 .cart-toast-number{position:absolute;left:19px;top:50%;transform:translateY(-50%);width:14px;height:14px;border-radius:50%;background:#b91c1c;color:#fff;font-size:8px;font-weight:900;display:grid;place-items:center;line-height:1;border:1.5px solid #fffdf9;box-shadow:0 1px 3px #00000030,inset 0 1px 1px #ffffff40;}
 .cart-toast-amount{font-size:10px;font-weight:bold;color:#d94d4d;line-height:1;text-align:center;white-space:nowrap;text-shadow:0 1px 0 #ffffff90;z-index:2;}
-
-/* Fly to Cart */
 .fly-image{position:fixed;width:60px;height:60px;border-radius:8px;object-fit:cover;z-index:9999;pointer-events:none;transition:all .7s cubic-bezier(.4,0,.2,1);box-shadow:0 4px 12px #00000040;}
 .cart-icon.pop,.iconbtn.pop,.icon-circle.cart.pop{animation:cartPop .6s cubic-bezier(.4,0,.2,1);}
 @keyframes cartPop{0%{transform:scale(1);}30%{transform:scale(1.35);}50%{transform:scale(0.9);}70%{transform:scale(1.1);}100%{transform:scale(1);}}
-
+.auth-modal-box{max-width:400px;width:100%;background:#fffdf9;border-radius:14px;padding:26px 24px;position:relative;animation:slideUp .3s ease-out;max-height:92vh;overflow:auto;box-shadow:0 20px 60px #00000030;}
+.auth-modal{display:none;position:fixed;inset:0;background:#171512b8;z-index:95;align-items:center;justify-content:center;padding:18px;}
+.auth-modal.show{display:flex;}
+.auth-tabs{display:flex;background:#f2eee8;border-radius:10px;padding:4px;margin-bottom:18px;}
+.auth-tabs button{flex:1;border:0;background:transparent;padding:10px;border-radius:8px;font-size:13px;font-weight:600;color:#77736c;cursor:pointer;transition:all .2s;}
+.auth-tabs button.active{background:#fff;color:#25231f;box-shadow:0 1px 4px #00000015;}
+.auth-google{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:8px;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;transition:all .2s;margin-bottom:14px;}
+.auth-google:hover{background:#f7f4ef;}
+.auth-google svg{width:20px;height:20px;}
+.auth-divider{display:flex;align-items:center;gap:12px;margin:14px 0;color:#999;font-size:11px;}
+.auth-divider::before,.auth-divider::after{content:"";flex:1;height:1px;background:var(--line);}
+.auth-method{display:flex;gap:8px;margin-bottom:14px;}
+.auth-method button{flex:1;border:1px solid var(--line);background:#fff;padding:9px;border-radius:8px;font-size:12px;font-weight:600;color:#77736c;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px;}
+.auth-method button.active{border-color:var(--gold);color:var(--gold);background:#fdf8f1;}
+.auth-field{margin-bottom:12px;}
+.auth-field label{display:block;font-size:11px;font-weight:600;color:#55514b;margin-bottom:5px;}
+.auth-field input{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:8px;font-size:13px;background:#fff;outline:none;transition:border .2s;font-family:inherit;}
+.auth-field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #a77b4518;}
+.auth-field .err{display:none;font-size:11px;color:#c0392b;margin-top:4px;}
+.auth-field.invalid input{border-color:#c0392b;}
+.auth-field.invalid .err{display:block;}
+.auth-submit{width:100%;padding:13px;background:var(--dark);color:#fff;border:0;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;margin-top:6px;}
+.auth-submit:hover{background:var(--gold);}
+.auth-switch{text-align:center;font-size:12px;color:var(--muted);margin-top:14px;}
+.auth-switch a{color:var(--gold);font-weight:bold;text-decoration:none;cursor:pointer;}
+.auth-switch a:hover{text-decoration:underline;}
+.profile-panel{position:fixed;right:-420px;top:0;bottom:0;width:min(360px,100%);background:#fffdf9;z-index:62;padding:25px;box-shadow:-10px 0 35px #0002;transition:right .3s;overflow:auto;display:flex;flex-direction:column;}
+.profile-panel.open{right:0;}
+.profile-card{display:flex;align-items:center;gap:14px;padding:20px 0;border-bottom:1px solid var(--line);}
+.profile-card .avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#a77b45,#c9a06a);color:#fff;display:grid;place-items:center;font-size:20px;font-weight:bold;text-transform:uppercase;flex-shrink:0;}
+.profile-card .meta b{display:block;font-size:15px;margin-bottom:2px;}
+.profile-card .meta small{font-size:10px;color:var(--gold);letter-spacing:.5px;text-transform:uppercase;}
+.profile-info{flex:1;padding:14px 0;}
+.profile-info .row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px dashed #eee7dd;font-size:12px;}
+.profile-info .row span:first-child{color:var(--muted);}
+.profile-info .row span:last-child{font-weight:600;text-align:right;word-break:break-all;}
+.profile-logout{width:100%;padding:12px;border:1px solid #e9c9c4;background:#fff5f4;color:#c0392b;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px;}
+.profile-logout:hover{background:#c0392b;color:#fff;border-color:#c0392b;}
 @media(max-width:760px){
   .nav{padding:11px 4%;gap:10px;}
   .nav-left{gap:10px;}
@@ -453,9 +362,6 @@ button{cursor:pointer}
   .navlinks{display:none}
   .actions{gap:4px;}
   .iconbtn{width:30px;height:30px;font-size:13px;}
-  .signin-btn{padding:5px 8px;font-size:9px;gap:3px;}
-  .signin-btn span{display:none;}
-  .signin-btn i{font-size:12px;}
   .search-icon-btn{width:30px;height:30px;font-size:12px;}
   .search-input-wrap.open{width:150px;}
   .search-input-wrap input{font-size:9px;padding:6px 30px 6px 10px;}
@@ -480,7 +386,7 @@ button{cursor:pointer}
   .modal-image{min-height:240px;height:240px}
   .modal-info{padding:22px}
   .modal-info h3{font-size:22px}
-  .cart-panel,.fav-panel{padding:20px}
+  .cart-panel,.fav-panel,.profile-panel{padding:20px}
   .pdp{padding:0 4%}
   .pdp-grid{grid-template-columns:1fr;gap:26px}
   .pdp-main-img{height:360px}
@@ -526,9 +432,6 @@ button{cursor:pointer}
         </button>
       </div>
 
-      <button class="signin-btn" onclick="openSignin()" title="Account">
-        <i class="fa-solid fa-user"></i><span>Sign In</span>
-      </button>
       <button class="iconbtn" onclick="toggleFavPanel(true)" aria-label="Favourites" title="Favourites">
         ♥<span class="count hide" id="favCount">0</span>
       </button>
@@ -539,20 +442,32 @@ button{cursor:pointer}
   </nav>
 </header>
 
-<!-- সাইড মেনু -->
 <aside class="side-menu" id="sideMenu">
   <div class="side-menu-head">
     <div class="brand" onclick="goHome(); closeMenu();">Amaya Fashion Hub<small>YOUR STYLE, YOUR FASHION</small></div>
     <button class="side-close" onclick="closeMenu()">×</button>
   </div>
+
+  <div class="side-profile" id="sideProfile">
+    <span class="avatar" id="sideAvatar">U</span>
+    <div class="meta">
+      <b id="sideName">User</b>
+      <span id="sideContact">—</span>
+    </div>
+  </div>
+
   <nav class="side-links">
     <a href="#home" onclick="goHome(); closeMenu();"><i class="fa-solid fa-house"></i> HOME</a>
     <a href="#offers" onclick="closeMenu(); document.getElementById('shop').scrollIntoView({behavior:'smooth'});"><i class="fa-solid fa-tags"></i> OFFERS</a>
     <a href="#shop" onclick="closeMenu(); document.getElementById('shop').scrollIntoView({behavior:'smooth'});"><i class="fa-solid fa-bag-shopping"></i> SHOP</a>
     <a href="#" onclick="closeMenu(); toggleFavPanel(true);"><i class="fa-solid fa-heart"></i> FAVOURITES</a>
     <a href="#" onclick="closeMenu(); toggleCart(true);"><i class="fa-solid fa-cart-shopping"></i> CART</a>
-    <a href="#" onclick="closeMenu(); openSignin();"><i class="fa-solid fa-user"></i> SIGN IN</a>
+
+    <a href="#" id="menuLogin" onclick="closeMenu(); openAuth('signin');"><i class="fa-solid fa-user"></i> SIGN IN</a>
+    <a href="#" id="menuProfile" style="display:none" onclick="closeMenu(); openProfile();"><i class="fa-solid fa-id-badge"></i> MY PROFILE</a>
+    <a href="#" id="menuLogout" style="display:none" onclick="closeMenu(); logout();"><i class="fa-solid fa-right-from-bracket"></i> LOG OUT</a>
   </nav>
+
   <div class="side-menu-foot">
     <div>© 2026 Amaya Fashion Hub</div>
     <div class="social">
@@ -566,7 +481,6 @@ button{cursor:pointer}
 
 <main id="homeView">
 
-  <!-- ব্যানার স্লাইডার -->
   <section class="hero">
     <div class="banner-wrap" id="bannerWrap">
       <div class="banner-slide s1 active">
@@ -752,18 +666,78 @@ button{cursor:pointer}
   <div class="copyright">© 2026 Amaya Fashion Hub. All rights reserved.</div>
 </footer>
 
-<div class="signin-modal" id="signinModal" onclick="if(event.target===this)closeSignin()">
-  <div class="signin-box">
-    <button class="close" onclick="closeSignin()">×</button>
-    <h3>Sign In / Create Account</h3>
-    <p class="sub">অ্যাকাউন্ট খুলুন বা লগইন করুন</p>
-    <label>Email</label>
-    <input type="email" id="signinEmail" placeholder="আপনার ইমেইল">
-    <label>Password</label>
-    <input type="password" id="signinPassword" placeholder="পাসওয়ার্ড">
-    <button class="signin-btn-full" onclick="doSignin()">SIGN IN / REGISTER</button>
+<div class="auth-modal" id="authModal" onclick="if(event.target===this)closeAuth()">
+  <div class="auth-modal-box" role="dialog" aria-modal="true">
+    <button class="close" onclick="closeAuth()">×</button>
+    <h3 id="authTitle" style="font:23px Georgia,serif;text-align:center;margin:0 0 6px;">Welcome Back</h3>
+    <p class="sub" id="authSub" style="text-align:center;margin:0 0 18px;">ইমেইল বা ফোন নাম্বার দিয়ে অ্যাকাউন্টে প্রবেশ করুন</p>
+
+    <div class="auth-tabs">
+      <button id="tabSignin" class="active" onclick="switchAuth('signin')">Sign In</button>
+      <button id="tabSignup" onclick="switchAuth('signup')">Sign Up</button>
+    </div>
+
+    <button class="auth-google" onclick="oauthDemo('Google')">
+      <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+      Continue with Google
+    </button>
+
+    <div class="auth-divider">or</div>
+
+    <div class="auth-method">
+      <button id="mEmail" class="active" onclick="setAuthMethod('email')"><i class="fa-solid fa-envelope"></i> Email</button>
+      <button id="mPhone" onclick="setAuthMethod('phone')"><i class="fa-solid fa-phone"></i> Phone</button>
+    </div>
+
+    <div class="auth-field" id="fName" style="display:none">
+      <label>পূর্ণ নাম</label>
+      <input id="inName" type="text" placeholder="যেমন: রহিম উদ্দিন" autocomplete="name">
+      <div class="err">নাম লিখুন (কমপক্ষে ২ অক্ষর)</div>
+    </div>
+
+    <div class="auth-field" id="fEmail">
+      <label>ইমেইল</label>
+      <input id="inEmail" type="email" placeholder="you@example.com" autocomplete="email">
+      <div class="err">সঠিক ইমেইল দিন</div>
+    </div>
+
+    <div class="auth-field" id="fPhone" style="display:none">
+      <label>ফোন নাম্বার</label>
+      <input id="inPhone" type="tel" placeholder="01XXXXXXXXX" autocomplete="tel">
+      <div class="err">সঠিক ফোন নাম্বার দিন (১১ ডিজিট)</div>
+    </div>
+
+    <div class="auth-field" id="fPass">
+      <label>পাসওয়ার্ড</label>
+      <input id="inPass" type="password" placeholder="কমপক্ষে ৪ অক্ষর" autocomplete="current-password">
+      <div class="err">পাসওয়ার্ড কমপক্ষে ৪ অক্ষরের হতে হবে</div>
+    </div>
+
+    <button class="auth-submit" id="authSubmit" onclick="submitAuth()">Sign In</button>
+    <div class="auth-switch" id="authSwitch"></div>
   </div>
 </div>
+
+<aside class="profile-panel" id="profilePanel">
+  <div class="cart-head">
+    <h3 style="font:25px Georgia,serif;margin:0;">My Profile</h3>
+    <button class="iconbtn" onclick="closeProfile()">×</button>
+  </div>
+  <div class="profile-card">
+    <span class="avatar" id="profAvatar">U</span>
+    <div class="meta">
+      <b id="profName">User</b>
+      <small id="profMethod">—</small>
+    </div>
+  </div>
+  <div class="profile-info">
+    <div class="row"><span>নাম</span><span id="profName2">—</span></div>
+    <div class="row"><span>ইমেইল</span><span id="profEmail">—</span></div>
+    <div class="row"><span>ফোন</span><span id="profPhone">—</span></div>
+    <div class="row"><span>যোগদান</span><span id="profJoined">—</span></div>
+  </div>
+  <button class="profile-logout" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Log Out</button>
+</aside>
 
 <div class="cart-popup" id="cartPopup" onclick="if(event.target===this)closeCartPopup()">
   <div class="cart-popup-box">
@@ -901,7 +875,6 @@ button{cursor:pointer}
   <div class="fav-items" id="favItems"></div>
 </aside>
 
-<!-- কার্ট টোস্ট -->
 <div class="cart-toast" id="cartToast" onclick="toggleCart(true)">
   <div class="cart-toast-icon-wrap">
     <div class="cart-toast-icon">
@@ -912,7 +885,6 @@ button{cursor:pointer}
   <div class="cart-toast-amount">৳<span id="toastAmount">0</span></div>
 </div>
 
-<!-- হোয়াটসঅ্যাপ বাটন -->
 <button class="whatsapp-btn" onclick="openWhatsApp()" aria-label="WhatsApp">
   <i class="fa-brands fa-whatsapp"></i>
 </button>
@@ -920,56 +892,32 @@ button{cursor:pointer}
 <div class="toast" id="toast"></div>
 
 <script>
-const products = [
-  {id:1,name:"Soft Linen Shirt",cat:"Women",price:1250,old:1500,tag:"NEW",
-    imgs:[
-      "https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=800&q=85",
-      "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=85",
-      "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=85"
-    ]},
-  {id:2,name:"Classic Everyday Shirt",cat:"Men",price:1450,old:0,tag:"",
-    imgs:[
-      "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=85",
-      "https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=800&q=85"
-    ]},
-  {id:3,name:"Minimal White Sneakers",cat:"Shoes",price:2200,old:2600,tag:"SALE",
-    imgs:[
-      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=85",
-      "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=85",
-      "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=800&q=85"
-    ]},
-  {id:4,name:"Everyday Shoulder Bag",cat:"Accessories",price:1850,old:0,tag:"",
-    imgs:[
-      "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=85",
-      "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=85"
-    ]},
-  {id:5,name:"Elegant Summer Dress",cat:"Women",price:1950,old:2300,tag:"POPULAR",
-    imgs:[
-      "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=85",
-      "https://images.unsplash.com/photo-1564257577-7a1c7e8f4b0b?auto=format&fit=crop&w=800&q=85",
-      "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=800&q=85"
-    ]},
-  {id:6,name:"Casual Streetwear Tee",cat:"Men",price:850,old:0,tag:"",
-    imgs:[
-      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=85",
-      "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=800&q=85"
-    ]},
-  {id:7,name:"Classic Leather Sneakers",cat:"Shoes",price:2750,old:0,tag:"NEW",
-    imgs:[
-      "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=85",
-      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=85"
-    ]},
-  {id:8,name:"Minimal Wrist Watch",cat:"Accessories",price:1650,old:1950,tag:"SALE",
-    imgs:[
-      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=85",
-      "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=800&q=85"
-    ]}
-];
+/* ================== কনফিগ + ক্যাশ লেয়ার ================== */
+const API_URL = "https://script.google.com/macros/s/AKfycbwFCUcegEtVbJnHWaR23tGxubghxDB4hGbuEfUP1ZkfsW0IbiqLDv1vKQunEoRlwiYKxw/exec";
+const CACHE_KEYS = {
+  products: "amaya_cache_products",
+  settings: "amaya_cache_settings",
+  cart:     "amaya_cart",
+  favs:     "amaya_favs",
+  lastSync: "amaya_last_sync"
+};
+function cacheGet(key, fallback){
+  try{ const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+  catch{ return fallback; }
+}
+function cacheSet(key, val){
+  try{ localStorage.setItem(key, JSON.stringify(val)); }catch{}
+}
+
+let products = cacheGet(CACHE_KEYS.products, []);
+let appSettings = cacheGet(CACHE_KEYS.settings, { whatsapp:"8801700000000", siteName:"Amaya Fashion Hub" });
+
 function mainImg(p){ return (p.imgs && p.imgs[0]) ? p.imgs[0] : ""; }
-let activeFilter="All",current=null,qty=1,cart=[],favorites=[];
+let activeFilter="All",current=null,qty=1;
+let cart      = cacheGet(CACHE_KEYS.cart, []);
+let favorites = cacheGet(CACHE_KEYS.favs, []);
 let recommendedSizeValue=null,currentUnit="cm",cartPopupProduct=null;
-let userAccount=null;
-function money(n){return "৳"+n.toLocaleString("en-BD")}
+function money(n){return "৳"+Number(n||0).toLocaleString("en-BD")}
 
 /* —— সাইড মেনু —— */
 function openMenu(){
@@ -985,10 +933,9 @@ function closeMenu(){
 
 /* —— হোয়াটসঅ্যাপ —— */
 function openWhatsApp(){
-  const phone = "8801700000000";
+  const phone = String(appSettings.whatsapp || "8801700000000").replace(/\D/g,"");
   const message = "আসসালামু আলাইকুম, আমি Amaya Fashion Hub থেকে একটি প্রোডাক্ট সম্পর্কে জানতে চাই।";
-  const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-  window.open(url, "_blank");
+  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, "_blank");
 }
 
 /* —— ফেভারিট স্পার্কল ইফেক্ট —— */
@@ -1090,19 +1037,6 @@ function clearSearch(){
   document.getElementById("search").focus();
 }
 
-function openSignin(){document.getElementById("signinModal").classList.add("show");}
-function closeSignin(){document.getElementById("signinModal").classList.remove("show");}
-function doSignin(){
-  const email=document.getElementById("signinEmail").value;
-  const pass=document.getElementById("signinPassword").value;
-  if(!email||!pass){toast("ইমেইল ও পাসওয়ার্ড দিন");return;}
-  userAccount=email;
-  closeSignin();
-  toast("স্বাগতম! আপনি লগইন করেছেন");
-  document.querySelector(".signin-btn span").textContent="Account";
-  document.querySelector(".signin-btn i").className="fa-solid fa-user-check";
-}
-
 function goHome(){
   if(location.hash.startsWith("#product/")) history.pushState(null,"","#home");
   else location.hash="#home";
@@ -1139,7 +1073,7 @@ function renderProductDetail(id){
   const disc=p.old?Math.round((1-p.price/p.old)*100):0;
   document.getElementById("pdpDiscount").textContent=disc>0?`${disc}% OFF`:"";
   document.getElementById("pdpDiscount").style.display=disc>0?"inline-block":"none";
-  document.getElementById("pdpDesc").textContent="সুন্দর ফিনিশিং ও আরামদায়ক কাপড়। দৈনন্দিন ব্যবহার ও বিশেষ মুহূর্তের জন্য উপযোগী। এই পণ্যটি Amaya Fashion Hub-এর নির্বাচিত কালেকশনের অংশ।";
+  document.getElementById("pdpDesc").textContent=p.desc || "সুন্দর ফিনিশিং ও আরামদায়ক কাপড়। দৈনন্দিন ব্যবহার ও বিশেষ মুহূর্তের জন্য উপযোগী। এই পণ্যটি Amaya Fashion Hub-এর নির্বাচিত কালেকশনের অংশ।";
   document.getElementById("pdpSku").textContent="AMY-"+String(p.id).padStart(4,"0");
   document.getElementById("pdpCat").textContent=p.cat;
   document.querySelectorAll("#productDetailPage .size").forEach((b,i)=>b.classList.toggle("selected",i===0));
@@ -1165,12 +1099,12 @@ function toggleFavPDP(){
   }else{
     favorites.push(current.id);
     btn.classList.add("fav"); btn.textContent="♥"; toast("পছন্দের তালিকায় যোগ করা হয়েছে");
-    // স্পার্কল ইফেক্ট
     btn.classList.remove("pop");
     void btn.offsetWidth;
     btn.classList.add("pop");
     burstSparkles(btn);
   }
+  cacheSet(CACHE_KEYS.favs, favorites);
   renderProducts(); updateFavPanel();
 }
 function renderPdpSlider(p){
@@ -1247,12 +1181,12 @@ function toggleFav(id,btn){
   }else{
     favorites.push(id);
     btn.classList.add('fav'); btn.textContent='♥'; toast('পছন্দের তালিকায় যোগ করা হয়েছে');
-    // স্পার্কল ইফেক্ট
     btn.classList.remove('pop');
     void btn.offsetWidth;
     btn.classList.add('pop');
     burstSparkles(btn);
   }
+  cacheSet(CACHE_KEYS.favs, favorites);
   updateFavPanel();
 }
 function filterProducts(cat,btn){
@@ -1396,6 +1330,7 @@ function applyRecommendedSize(){
 }
 
 function updateCart(){
+  cacheSet(CACHE_KEYS.cart, cart);
   const total = cart.reduce((s,x)=>s+x.qty,0);
   const cartCountEl = document.getElementById("cartCount");
   cartCountEl.textContent = total;
@@ -1437,12 +1372,49 @@ function changeCartQty(i,delta){
 }
 function removeCart(i){cart.splice(i,1); updateCart();}
 function toggleCart(v){
+  if(v) closeProfile();
   document.getElementById("cartPanel").classList.toggle("open",v);
   const toast = document.getElementById("cartToast");
   if(v){ toast.classList.remove("show"); }
   else { showCartToast(); }
 }
-function checkout(){toast("Checkout শীঘ্রই চালু হবে।");}
+async function checkout(){
+  if(!cart.length){ toast("কার্ট খালি"); return; }
+  const name  = prompt("আপনার নাম?") || "";
+  const phone = prompt("ফোন নাম্বার?") || "";
+  const addr  = prompt("ঠিকানা?") || "";
+  if(!name || !phone || !addr){ toast("নাম, ফোন, ঠিকানা দরকার"); return; }
+  const subtotal = cart.reduce((s,x)=> s + x.price * x.qty, 0);
+  const acc = currentAccount();
+  try{
+    const res = await fetch(API_URL, {
+      method:"POST",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body: JSON.stringify({
+        action:"place_order",
+        name, phone, address: addr, note:"",
+        userKey: acc ? acc.key : "",
+        items: cart.map(x=>({id:x.id, name:x.name, size:x.size, qty:x.qty, price:x.price})),
+        subtotal
+      })
+    });
+    const data = await res.json();
+    if(data.ok){
+      toast("অর্ডার সফল! Order ID: " + data.orderId);
+      cart = [];
+      cacheSet(CACHE_KEYS.cart, cart);
+      updateCart();
+      toggleCart(false);
+    }else{
+      toast("অর্ডার ব্যর্থ");
+    }
+  }catch(err){
+    const waPhone = String(appSettings.whatsapp || "8801700000000").replace(/\D/g,"");
+    const msg = `অর্ডার:\n${cart.map(x=>`${x.name} (${x.size}) × ${x.qty}`).join("\n")}\nমোট: ৳${subtotal}`;
+    window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`, "_blank");
+    toast("সার্ভারে সমস্যা — WhatsApp-এ অর্ডার পাঠানো হচ্ছে");
+  }
+}
 
 function renderSuggestions(){
   const ids=cart.map(x=>x.id);
@@ -1460,6 +1432,7 @@ function renderSuggestions(){
 
 function toggleFavPanel(v){ document.getElementById("favPanel").classList.toggle("open",v); }
 function updateFavPanel(){
+  cacheSet(CACHE_KEYS.favs, favorites);
   const favCountEl = document.getElementById("favCount");
   favCountEl.textContent = favorites.length;
   favCountEl.classList.toggle("hide", favorites.length === 0);
@@ -1483,6 +1456,7 @@ function updateFavPanel(){
 }
 function removeFav(id){
   favorites=favorites.filter(f=>f!==id);
+  cacheSet(CACHE_KEYS.favs, favorites);
   updateFavPanel(); renderProducts(); toast("ফেভারিট থেকে সরানো হয়েছে");
 }
 
@@ -1521,14 +1495,233 @@ function toast(msg){
   toastTimer=setTimeout(()=>t.classList.remove("show"),2300);
 }
 
+/* ================== অ্যাকাউন্ট (localStorage ডেমো) ================== */
+const DB_KEY="amaya_users", SESSION_KEY="amaya_session";
+function loadUsers(){try{return JSON.parse(localStorage.getItem(DB_KEY)||"{}")}catch{return{}}}
+function saveUsers(u){localStorage.setItem(DB_KEY,JSON.stringify(u))}
+function getSession(){try{return JSON.parse(localStorage.getItem(SESSION_KEY)||"null")}catch{return null}}
+function setSession(s){s?localStorage.setItem(SESSION_KEY,JSON.stringify(s)):localStorage.removeItem(SESSION_KEY)}
+
+let authMode="signin", authMethod="email";
+
+function openAuth(mode="signin"){
+  closeMenu(); closeProfile(); toggleCart(false);
+  authMode=mode; setAuthMethod("email"); switchAuth(mode);
+  document.getElementById("authModal").classList.add("show");
+  document.body.style.overflow="hidden";
+}
+function closeAuth(){
+  document.getElementById("authModal").classList.remove("show");
+  if(!document.getElementById("cartPanel").classList.contains("open")
+     && !document.getElementById("profilePanel").classList.contains("open"))
+    document.body.style.overflow="";
+}
+function switchAuth(mode){
+  authMode=mode;
+  document.getElementById("tabSignin").classList.toggle("active", mode==="signin");
+  document.getElementById("tabSignup").classList.toggle("active", mode==="signup");
+  document.getElementById("fName").style.display = mode==="signup" ? "block" : "none";
+  document.getElementById("authTitle").textContent = mode==="signup" ? "Create Account" : "Welcome Back";
+  document.getElementById("authSub").textContent = mode==="signup"
+    ? "নাম ও ইমেইল/ফোন দিয়ে নতুন অ্যাকাউন্ট খুলুন"
+    : "ইমেইল বা ফোন নাম্বার দিয়ে অ্যাকাউন্টে প্রবেশ করুন";
+  document.getElementById("authSubmit").textContent = mode==="signup" ? "Create Account" : "Sign In";
+  document.getElementById("authSwitch").innerHTML = mode==="signup"
+    ? `Already have an account? <a onclick="switchAuth('signin')">Sign In</a>`
+    : `New here? <a onclick="switchAuth('signup')">Create Account</a>`;
+  clearAuthErrors();
+}
+function setAuthMethod(m){
+  authMethod=m;
+  document.getElementById("mEmail").classList.toggle("active", m==="email");
+  document.getElementById("mPhone").classList.toggle("active", m==="phone");
+  document.getElementById("fEmail").style.display = m==="email" ? "block" : "none";
+  document.getElementById("fPhone").style.display = m==="phone" ? "block" : "none";
+  clearAuthErrors();
+}
+function clearAuthErrors(){
+  document.querySelectorAll("#authModal .auth-field").forEach(f=>{
+    f.classList.remove("invalid");
+    const err=f.querySelector(".err"); if(err) err.style.display="none";
+    const inp=f.querySelector("input"); if(inp) inp.style.borderColor="var(--line)";
+  });
+}
+function markAuthError(id){
+  const f=document.getElementById(id).closest(".auth-field");
+  f.classList.add("invalid");
+  const err=f.querySelector(".err"); if(err) err.style.display="block";
+  const inp=f.querySelector("input"); if(inp) inp.style.borderColor="#c0392b";
+}
+function submitAuth(){
+  clearAuthErrors();
+  const name=document.getElementById("inName").value.trim();
+  const email=document.getElementById("inEmail").value.trim().toLowerCase();
+  const phone=document.getElementById("inPhone").value.trim();
+  const pass=document.getElementById("inPass").value;
+  let ok=true;
+  if(authMode==="signup" && name.length<2){markAuthError("inName");ok=false;}
+  if(authMethod==="email"){
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){markAuthError("inEmail");ok=false;}
+  }else{
+    if(!/^01\d{9}$/.test(phone)){markAuthError("inPhone");ok=false;}
+  }
+  if(pass.length<4){markAuthError("inPass");ok=false;}
+  if(!ok) return;
+  const key = authMethod==="email" ? "e:"+email : "p:"+phone;
+  const users=loadUsers();
+  if(authMode==="signup"){
+    if(users[key]){markAuthError(authMethod==="email"?"inEmail":"inPhone");return;}
+    users[key]={name,email:authMethod==="email"?email:"",phone:authMethod==="phone"?phone:"",pass,method:authMethod,joined:new Date().toISOString()};
+    saveUsers(users); setSession({key});
+    fetch(API_URL, {
+      method:"POST",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body: JSON.stringify({
+        action:"register_user",
+        key, name,
+        email: authMethod==="email" ? email : "",
+        phone: authMethod==="phone" ? phone : "",
+        method: authMethod
+      })
+    }).catch(()=>{});
+    closeAuth(); refreshAccountUI();
+    toast("অ্যাকাউন্ট তৈরি হয়েছে — স্বাগতম, "+name);
+  }else{
+    const u=users[key];
+    if(!u||u.pass!==pass){markAuthError("inPass");return;}
+    setSession({key}); closeAuth(); refreshAccountUI();
+    toast("লগইন সফল — স্বাগতম, "+u.name);
+  }
+}
+function oauthDemo(provider){
+  const fake={name:"Demo User",email:"demo.user@gmail.com",phone:"",method:"google",joined:new Date().toISOString()};
+  const key="o:"+fake.email, users=loadUsers();
+  users[key]=users[key]||fake; saveUsers(users); setSession({key});
+  closeAuth(); refreshAccountUI(); toast(provider+" দিয়ে লগইন হয়েছে");
+}
+function logout(){
+  setSession(null); closeProfile(); closeMenu(); refreshAccountUI(); toast("লগ আউট হয়েছে");
+}
+function currentAccount(){
+  const s=getSession(); if(!s) return null;
+  const u=loadUsers()[s.key]; return u?{...u,key:s.key}:null;
+}
+function initialsOf(name){
+  if(!name) return "U";
+  const p=name.trim().split(/\s+/);
+  return (p[0][0]+(p[1]?p[1][0]:"")).toUpperCase();
+}
+function refreshAccountUI(){
+  const u=currentAccount();
+  document.getElementById("menuLogin").style.display = u?"none":"flex";
+  document.getElementById("menuProfile").style.display = u?"flex":"none";
+  document.getElementById("menuLogout").style.display = u?"flex":"none";
+
+  const sp = document.getElementById("sideProfile");
+  sp.classList.toggle("show", !!u);
+  if(u){
+    document.getElementById("sideAvatar").textContent = initialsOf(u.name);
+    document.getElementById("sideName").textContent = u.name;
+    document.getElementById("sideContact").textContent = u.email || u.phone || "—";
+
+    document.getElementById("profAvatar").textContent = initialsOf(u.name);
+    document.getElementById("profName").textContent = u.name;
+    document.getElementById("profName2").textContent = u.name;
+    document.getElementById("profMethod").textContent =
+      u.method==="google"?"Google Account":(u.method==="email"?"Email Account":"Phone Account");
+    document.getElementById("profEmail").textContent = u.email||"—";
+    document.getElementById("profPhone").textContent = u.phone||"—";
+    document.getElementById("profJoined").textContent =
+      new Date(u.joined).toLocaleDateString("bn-BD",{year:"numeric",month:"long",day:"numeric"});
+  }
+}
+function openProfile(){
+  if(!currentAccount()){openAuth("signin");return;}
+  closeMenu(); toggleCart(false);
+  document.getElementById("profilePanel").classList.add("open");
+  document.body.style.overflow="hidden";
+}
+function closeProfile(){
+  document.getElementById("profilePanel").classList.remove("open");
+  if(!document.getElementById("cartPanel").classList.contains("open")
+     && !document.getElementById("authModal").classList.contains("show"))
+    document.body.style.overflow="";
+}
+
+/* ================== ব্যাকএন্ড সিঙ্ক (কোটা-বাঁচানো) ================== */
+const MIN_SYNC_GAP = 5 * 60 * 1000;
+
+async function bootstrapFromBackend(){
+  try{
+    const res = await fetch(API_URL + "?action=bootstrap");
+    const data = await res.json();
+    if(!data.ok) return;
+    if(Array.isArray(data.products)){
+      if(data.products.length > 0 || products.length === 0){
+        products = data.products;
+        cacheSet(CACHE_KEYS.products, products);
+      }
+    }
+    if(data.settings){
+      appSettings = { ...appSettings, ...data.settings };
+      appSettings.whatsapp = String(appSettings.whatsapp || "").replace(/\D/g,"");
+      cacheSet(CACHE_KEYS.settings, appSettings);
+    }
+    renderProducts();
+    updateCart();
+    updateFavPanel();
+  }catch(err){
+    console.warn("bootstrap ব্যর্থ — ক্যাশ চলবে:", err);
+  }
+}
+function maybeSync(){
+  const last = Number(localStorage.getItem(CACHE_KEYS.lastSync) || 0);
+  if(Date.now() - last < MIN_SYNC_GAP) return;
+  localStorage.setItem(CACHE_KEYS.lastSync, Date.now());
+  bootstrapFromBackend();
+}
+async function refreshUserFromBackend(){
+  const s = getSession();
+  if(!s) return;
+  try{
+    const res = await fetch(API_URL + "?action=me&key=" + encodeURIComponent(s.key));
+    const data = await res.json();
+    if(data.ok && data.user){
+      const users = loadUsers();
+      users[s.key] = { ...users[s.key], ...data.user };
+      saveUsers(users);
+      refreshAccountUI();
+    }
+  }catch{}
+}
+
 document.addEventListener("click", function(e){
   const wrap = document.getElementById("searchWrap");
   if(wrap && !wrap.contains(e.target)){
     document.getElementById("searchInputWrap").classList.remove("open");
   }
 });
+document.addEventListener("keydown", function(e){
+  if(e.key==="Escape"){
+    closeAuth(); closeMenu(); closeProfile(); toggleCart(false);
+  }
+});
 
-renderProducts(); initBannerSlider(); updateCart(); updateFavPanel();
+/* ---------- Boot (ক্যাশ থেকে সাথে সাথে) ---------- */
+renderProducts();
+initBannerSlider();
+updateCart();
+updateFavPanel();
+refreshAccountUI();
+
+/* ---------- ব্যাকগ্রাউন্ডে সিঙ্ক ---------- */
+maybeSync();
+refreshUserFromBackend();
+
+document.addEventListener("visibilitychange", () => {
+  if(document.visibilityState === "visible") maybeSync();
+});
+
 window.addEventListener("hashchange",handleRoute);
 window.addEventListener("popstate",handleRoute);
 if(location.hash.startsWith("#product/")) handleRoute(); else showHomeView();

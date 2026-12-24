@@ -1076,6 +1076,12 @@ function renderProductDetail(id){
   document.getElementById("pdpDesc").textContent=p.desc || "সুন্দর ফিনিশিং ও আরামদায়ক কাপড়। দৈনন্দিন ব্যবহার ও বিশেষ মুহূর্তের জন্য উপযোগী। এই পণ্যটি Amaya Fashion Hub-এর নির্বাচিত কালেকশনের অংশ।";
   document.getElementById("pdpSku").textContent="AMY-"+String(p.id).padStart(4,"0");
   document.getElementById("pdpCat").textContent=p.cat;
+  // PDP-তে ডায়নামিক সাইজ
+const pdpSizeRow = document.querySelector("#productDetailPage .pdp-size-row");
+const sizes = (p.sizes && p.sizes.length) ? p.sizes : ["S","M","L","XL"];
+pdpSizeRow.innerHTML = sizes.map((s,i) => 
+  `<button class="size ${i===0?'selected':''}" onclick="selectSize(this)">${s}</button>`
+).join("") + `<button class="find-size-btn" onclick="openSizeGuide()">Find Your Size</button>`;
   document.querySelectorAll("#productDetailPage .size").forEach((b,i)=>b.classList.toggle("selected",i===0));
   document.getElementById("pdpQtyValue").textContent=qty;
   const fb=document.getElementById("pdpFavBtn");
@@ -1129,6 +1135,11 @@ function openCartPopup(id){
   document.getElementById("cartPopupName").textContent=p.name;
   document.getElementById("cartPopupPrice").textContent=money(p.price);
   document.getElementById("cartPopupQty").textContent=qty;
+  // Cart Popup-এ ডায়নামিক সাইজ
+const sizes = (p.sizes && p.sizes.length) ? p.sizes : ["S","M","L","XL"];
+document.getElementById("cartPopupSizes").innerHTML = sizes.map((s,i) => 
+  `<button class="size ${i===0?'selected':''}" onclick="selectSize(this)">${s}</button>`
+).join("") + `<button class="find-size-btn" onclick="openSizeGuide()">Find Your Size</button>`;
   document.querySelectorAll("#cartPopupSizes .size").forEach((b,i)=>b.classList.toggle("selected",i===0));
   document.getElementById("cartPopup").classList.add("show");
 }
